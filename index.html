@@ -581,14 +581,27 @@ html{scroll-padding-top:122px!important}
 .io .rv:not(.in),.io .tile:not(.in),.io .bt:not(.in),.io .mrow:not(.in){translate:0 calc((var(--dir,1) - 1)*30px)}
 .io.still .fx,.io.still .rv,.io.still .tile,.io.still .bt,.io.still .mrow,.io.still .day,.io.still .kw span{transform:none!important;translate:none!important;filter:none!important;transition:opacity .6s ease!important}
 .io.still h2.rv .w{transform:none;filter:none}
+
+/* one-row header */
+nav .navrow{gap:clamp(8px,1.6vw,22px)}
+nav .brand{margin-right:0!important;flex:0 0 auto}
+nav .navrow .owbar{margin:0 auto 0 0!important;padding:0!important;border-radius:999px;flex:0 1 auto;min-width:0;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 24px -8px rgba(255,90,54,.55)}
+nav .navrow .owbar .wrap{padding:7px 14px!important;max-width:none;margin:0;gap:7px}
+nav .navrow .owbar .owt{opacity:.85}
+html{scroll-padding-top:80px!important}
+.mscore{top:76px!important}
+nav .navrow .owbar .sep{display:inline!important}@media(max-width:860px){nav .navrow .owbar .owt{display:none}}
+@media(max-width:560px){nav .navrow .owbar .wrap{padding:6px 11px!important;font-size:12px}nav .navrow .owbar .owgo{display:none}nav .bt2 small{display:none}html{scroll-padding-top:72px!important}.mscore{top:68px!important}}
+@media(max-width:380px){nav .bt2{display:none}}
 </style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <nav aria-label="Main">
-  <a class="owbar" href="#fit"><span class="wrap"><i class="pulse" aria-hidden="true"></i><b>OpenWorks</b><span class="owt">Partner application</span><span class="sep" aria-hidden="true">·</span><span class="cl">New York City</span><span class="cs">NYC</span><span class="owgo" aria-hidden="true">→</span></span></a>
+  
   <div class="wrap navrow">
     <a class="brand" href="#top" aria-label="Jason Le AI Consulting, back to top"><span class="mono" aria-hidden="true">JL</span><span class="bt2"><b>Jason Le</b><small>AI Consulting</small></span></a>
+    <a class="owbar" href="#fit"><span class="wrap"><i class="pulse" aria-hidden="true"></i><b>OpenWorks</b><span class="owt">Partner application</span><span class="sep" aria-hidden="true">·</span><span class="cl">New York City</span><span class="cs">NYC</span><span class="owgo" aria-hidden="true">→</span></span></a>
     <span class="links">
       <a href="#fit">Why OpenWorks</a>
       <a href="#built">What I've built</a>
