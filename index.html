@@ -327,7 +327,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   <div class="wrap">
     <div class="kick">Proof</div>
     <h2 class="rv">What I've built with AI.</h2>
-    <p class="lead rv">Working systems, built end to end by me: database, AI agents and front end. My main project is an AI platform for investment research and portfolio management, because that is where I've spent my career. Screens are recreated from my apps with sample data, so no personal or client numbers are shown.</p>
+    <p class="lead rv">Working systems, built end to end by me: database, AI agents and front end. My most recent project is an AI platform for investment research and portfolio management, close to where I've spent my career. Screens are recreated from my apps with sample data, so no personal or client numbers are shown.</p>
     <div class="switch">
       <div class="tabs" role="tablist" aria-label="Builds" id="tabs"></div>
       <div class="show grad" role="tabpanel" id="show" aria-live="polite"></div>
@@ -465,7 +465,7 @@ const consult=[
     ["Management presentations","Decks that turn the numbers into a clear story for partners, lenders or a team."]
   ];
 const fits=[
-    ["Knows AI","Technical capability",["Main build: an AI platform for investment research and portfolio management","Builds complete AI systems alone: agents, databases and front ends","Working systems across eight areas, from forecasting to research agents","Uses AI tools every day, ChatGPT first, for 3+ years"],"#built","See the builds"],
+    ["Knows AI","Technical capability",["Recent build: an AI platform for investment research and portfolio management","Builds complete AI systems alone: agents, databases and front ends","Working systems across eight areas, from forecasting to research agents","Uses AI tools every day, ChatGPT first, for 3+ years"],"#built","See the builds"],
     ["Understands small business","Business judgment",["10+ years in finance, investment and asset management","CFA and NYU MBA; strategy consulting and business development","Financial models, forecasts and management presentations for owners"],"#who","What I'd build, by business"],
     ["Practical and collaborative","Teaches owners to run it",["One problem per visit, solved on the owner's real numbers","Owner runs it alone before I leave, with a one-page guide","Free or low-cost tools they already have"],"#how","The monthly plan"],
     ["Community minded","In person, in New York",["Committed to 4 full days a month plus a monthly workshop","Workshop ready: AI for your business numbers","Plain English, no jargon, no dependence on me"],"#workshop","The workshop"]
@@ -505,10 +505,10 @@ const success=["The owner runs the new system alone, without me in the room","On
 
   // builds switcher
   const shots=Object.fromEntries(projects.map(p=>[p.img,`shots/${p.img}.jpg`]));
-  $('tabs').innerHTML=projects.map((p,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}" aria-controls="show" data-i="${i}"><small>${String(i+1).padStart(2,'0')}</small><span>${esc(p.n)}${p.main?' <em class="mainb">Main project</em>':''}</span></button>`).join('');
+  $('tabs').innerHTML=projects.map((p,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}" aria-controls="show" data-i="${i}"><small>${String(i+1).padStart(2,'0')}</small><span>${esc(p.n)}${p.main?' <em class="mainb">Recent project</em>':''}</span></button>`).join('');
   const show=i=>{const p=projects[i];
     $('show').innerHTML=`<div class="anim-in"><div class="frame"><img src="${shots[p.img]}" alt="${esc(p.n)}: recreated screen with sample data" loading="${i?'lazy':'eager'}" width="1800" height="960"></div>
-    <div class="info" style="color:#0d0d0d"><div>${p.main?'<em class="mainb" style="margin:0 0 10px;display:inline-block">Main project</em>':''}<h3>${esc(p.n)}</h3><p class="desc" style="color:#3c3c38">${esc(p.desc)}</p>${p.flow?`<div class="flow">${p.flow.map(f=>`<span style="border-color:rgba(0,0,0,.18)">${esc(f)}</span>`).join('')}</div>`:''}</div>
+    <div class="info" style="color:#0d0d0d"><div>${p.main?'<em class="mainb" style="margin:0 0 10px;display:inline-block">Recent project</em>':''}<h3>${esc(p.n)}</h3><p class="desc" style="color:#3c3c38">${esc(p.desc)}</p>${p.flow?`<div class="flow">${p.flow.map(f=>`<span style="border-color:rgba(0,0,0,.18)">${esc(f)}</span>`).join('')}</div>`:''}</div>
     <ul class="feats">${p.feats.map(([t,d])=>`<li style="border-color:rgba(0,0,0,.12)"><b>${esc(t)}</b><span style="color:#3c3c38">${esc(d)}</span></li>`).join('')}</ul>
     <div class="for" style="background:rgba(255,255,255,.8)">${esc(p.for.replace(/^For a local business:\s*/,''))}</div></div></div>`;
     document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
