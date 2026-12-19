@@ -349,7 +349,6 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
 .io .in{opacity:1!important;transform:none!important}
 /* reveal: content is always present, it only eases into place */
 @supports (animation-timeline:view()){
- .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
  #prog{animation:prog linear both;animation-timeline:scroll(root)}
  .tl .fill{animation:fill linear both;animation-timeline:view();animation-range:cover 10% cover 70%}
 }
@@ -475,6 +474,19 @@ html,body{background:var(--bg)!important;color:var(--ink)}
 .yes dt{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 .yes dd{margin:0;font-size:15px;font-weight:500;line-height:1.35}
 @media(max-width:600px){.yes{grid-template-columns:minmax(0,1fr);gap:8px}.yes div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 12px}.yes dt{margin:0;font-size:11px;white-space:nowrap}.yes dd{font-size:14px;text-align:right}}
+
+/* continuous effects */
+.io h2.rv .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(3deg);filter:blur(6px);transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s var(--ease)}
+.io h2.rv.in .w{opacity:1;transform:none;filter:none}
+.th,.show .frame{overflow:hidden}
+.tile .th img,.show .frame img{will-change:transform;transition:transform .25s linear}
+.rlt,.mq h3,.bn{transition:transform .3s var(--ease);transform-origin:left center}
+#orb{--oc:#ff5a36;position:fixed;left:50%;top:30%;width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--oc) 55%,transparent),transparent 62%);opacity:.16;filter:blur(40px);mix-blend-mode:screen;pointer-events:none;z-index:30;transition:background .9s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){#orb{display:none}}
+.io .kw span{transition:opacity .45s var(--ease),transform .45s cubic-bezier(.3,1.5,.5,1)}
+.io .tile,.io .bt{transform:translateY(34px) scale(.96)!important}
+.io .tile.in,.io .bt.in{transform:none!important}
+.io .day{transform:translateX(-30px)}
 </style>
 </head>
 <body>
@@ -753,6 +765,22 @@ const success=["The owner runs the new system alone, without me in the room","On
   const rls=[...document.querySelectorAll('.rl')];
   if(rls.length){let rq=0;const upd=()=>{rq=0;const H=innerHeight;rls.forEach(r=>{const top=r.getBoundingClientRect().top;const p=Math.max(0,Math.min(1,(H*0.88-top)/(H*0.38)));r.style.setProperty('--p',(still?100:p*100).toFixed(1)+'%');r.classList.toggle('on',still||p>0.55)})};
     addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()}
+
+  // continuous scroll effects (touch and desktop): word reveals, parallax, speed motion, section glow
+  if(!still){
+    document.querySelectorAll('h2.rv').forEach(h2=>{let n=0;[...h2.childNodes].forEach(nd=>{if(nd.nodeType!==3)return;const frag=document.createDocumentFragment();nd.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return}const s=document.createElement('span');s.className='w';s.style.transitionDelay=(n++*55)+'ms';s.textContent=w;frag.appendChild(s)});nd.replaceWith(frag)})});
+    const orb=document.createElement('div');orb.id='orb';orb.setAttribute('aria-hidden','true');document.body.appendChild(orb);
+    const tint={top:'#ff5a36',fit:'#6aa8ff',built:'#3ccf8e',plan:'#ffc93c',who:'#ff7ac0',principles:'#ff8a5c',contact:'#ff5a36'};
+    const ids=Object.keys(tint).filter(id=>$(id));
+    let ly=scrollY,vel=0,fq=0;
+    const frame=()=>{fq=0;const y=scrollY,H=innerHeight;vel+=((y-ly)-vel)*0.25;ly=y;const sk=Math.max(-4,Math.min(4,vel*0.06));
+      document.querySelectorAll('.tile:not([open]) .th img,.show .frame img').forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)return;const c=(r.top+r.height/2-H/2)/H;img.style.transform=`translateY(${(c*-28).toFixed(1)}px) scale(1.12) skewY(${sk.toFixed(2)}deg)`});
+      document.querySelectorAll('.rlt,.mq h3,.bn').forEach(el=>{el.style.transform=Math.abs(sk)>.05?`skewX(${(-sk*1.5).toFixed(2)}deg)`:''});
+      let cur=ids[0];for(const id of ids){if($(id).getBoundingClientRect().top<H*0.5)cur=id}
+      orb.style.setProperty('--oc',tint[cur]);const p=y/Math.max(1,document.documentElement.scrollHeight-H);orb.style.transform=`translate(${(Math.sin(p*9)*30).toFixed(1)}vw,${(p*60-20).toFixed(1)}vh)`;
+      if(Math.abs(vel)>0.5)fq=requestAnimationFrame(frame)};
+    addEventListener('scroll',()=>{if(!fq)fq=requestAnimationFrame(frame)},{passive:true});frame();
+  }
   // header menu (phones, tablets)
   const mb=$('menubtn'),mn=$('menu');
   const closeM=()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu'};
@@ -764,19 +792,19 @@ const success=["The owner runs the new system alone, without me in the room","On
   const BI=["<path d=\"M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-6 10 6\"/>", "<path d=\"M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-2 2-2 6 0 8v10\"/>", "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.6 7.6 20 18M8.6 16.4 20 6\"/>", "<path d=\"M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z\"/><path d=\"M12 10v4M10 12h4\"/>", "<path d=\"M5 8h14l-1 13H6L5 8z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z\"/>", "<path d=\"M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2\"/><circle cx=\"10\" cy=\"7\" r=\"4\"/><path d=\"M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/>", "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>"];const BQ=["A weekly market brief for clients, drafted by AI and checked by you", "A food and labor cost tracker that flags a bad week early", "Booking reminders to reduce no-shows, plus revenue by service", "Appointment reminders and a monthly cash view in one place", "Margin by product, so you know what to reorder and what to drop", "Quotes priced from your real job costs, not guesses", "Grant budgets and a funder report in one place", "Client profitability, so you see which clients really pay"];const BS=["Financial firms", "Restaurants and cafes", "Salons and spas", "Clinics and practices", "Retail shops", "Contractors and trades", "Nonprofits", "Professional services"];const BT=["#ffd3bd", "#ffe7a3", "#f6d0e4", "#cdeedd", "#c6e0ff", "#ffd3bd", "#cdeedd", "#c6e0ff"];
   $('bacc').innerHTML=models.map(([n,m,o],i)=>`<details class="bt" style="--t:${BT[i]}"><summary><span class="bic" style="background:${BT[i]}"><svg viewBox="0 0 24 24" aria-hidden="true">${BI[i]}</svg></span><span class="bn">${esc(BS[i])}</span><span class="bcount">${m.length+o.length} ideas</span><i aria-hidden="true">+</i></summary><div class="bb"><div class="bq"><small>First project I'd propose</small><b>${esc(BQ[i])}</b></div>${n.split(':')[0]!==BS[i]?`<p class="bfull">${esc(n)}</p>`:''}<div class="kw"><b class="kh">Money</b>${m.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="kw"><b class="kh">Operations</b>${o.map(x=>`<span>${esc(x)}</span>`).join('')}</div><dl class="yes"><div><dt>Cost to owner</dt><dd>Free, via OpenWorks</dd></div><div><dt>Built in</dt><dd>Their own accounts and ChatGPT</dd></div><div><dt>Handover</dt><dd>They run it alone by the 4th visit</dd></div></dl><a class="bcta" href="#contact">Match me with a business like this →</a></div></details>`).join('');
   $('bacc').addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('bt')||!d.open)return;document.querySelectorAll('#bacc .bt[open]').forEach(x=>{if(x!==d)x.open=false});setTimeout(()=>{const r=d.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},60)},true);
-  if(!sv&&!still&&'IntersectionObserver' in window){
+  if(!still&&'IntersectionObserver' in window){
     document.documentElement.classList.add('io');
-    const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+    const rio=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting)el.classList.add('in');else if(!el.closest('details[open]')&&!el.matches('details[open]'))el.classList.remove('in')}),{rootMargin:'0px 0px -6% 0px'});
     document.querySelectorAll('.rv,.beat,.inl,.tile,.bt,.mrow,.kw span,.day').forEach((e,i)=>{e.style.transitionDelay=(e.matches('.kw span')?([...e.parentNode.children].indexOf(e)*60):e.matches('.tile,.bt')?([...e.parentNode.children].indexOf(e)%2*90):0)+'ms';rio.observe(e)});
     // catch anything a fast jump skipped past
-    let tk=0;const sweep=()=>{tk=0;document.querySelectorAll('.io .rv:not(.in),.io .beat:not(.in),.io .inl:not(.in),.io .tile:not(.in),.io .bt:not(.in),.io .mrow:not(.in),.io .kw span:not(.in),.io .day:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*0.94){e.classList.add('in');rio.unobserve(e)}})};
+    let tk=0;const sweep=()=>{tk=0;document.querySelectorAll('.io .rv:not(.in),.io .beat:not(.in),.io .inl:not(.in),.io .tile:not(.in),.io .bt:not(.in),.io .mrow:not(.in),.io .kw span:not(.in),.io .day:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*0.94&&r.bottom>0)e.classList.add('in')})};
     addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(sweep)},{passive:true});
     document.addEventListener('toggle',()=>setTimeout(sweep,30),true);sweep();
   }
   // progress bar fallback, reveal fallback, counters, typing
   if(!sv){addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true})}
   if(!still){
-    const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+    const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){e.target.textContent='0'+(e.target.dataset.s||'');return}
       const el=e.target,to=+el.dataset.n,suf=el.dataset.s||'',t0=performance.now();
       const st=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
     document.querySelectorAll('.nums b[data-n]').forEach(e=>cio.observe(e));
