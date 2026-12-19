@@ -276,6 +276,42 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
 .bacc .kw span{background:var(--card)}
 .bacc .kw+.kw .kh{color:var(--mute)}
 @media(max-width:480px){nav b{font-size:15px;white-space:nowrap}nav .cta,.menu{padding:7px 13px;font-size:14px;min-height:38px}}
+
+/* phones: fewer words, more visuals */
+.mchips{display:none}
+.acc .tile{border:0}
+@media(max-width:860px){
+ .acc{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0}
+ .tile{border-radius:18px;background:var(--soft);overflow:hidden}
+ .tile[open]{grid-column:1/-1}
+ .tile>summary{list-style:none;cursor:pointer;display:block;padding:0 0 12px}
+ .tile>summary::-webkit-details-marker{display:none}
+ .th{display:block;aspect-ratio:4/3;overflow:hidden;background:#0b0f0e}
+ .th img{width:100%;height:100%;object-fit:cover;object-position:0 0;display:block;transition:transform .5s var(--ease)}
+ .tile[open] .th{aspect-ratio:auto}.tile[open] .th img{height:auto;object-fit:contain}
+ .tile:active .th img{transform:scale(.97)}
+ .tt{display:block;padding:10px 12px 0;font-size:15px;font-weight:500;line-height:1.3}
+ .tile .mainb{margin:6px 12px 0;display:inline-block}
+ .tile .ab{padding:0 14px 16px}
+ .tile[open] .tt{font-size:20px}
+ .tile .kw span,.tile .for{background:var(--card)}
+}
+@media(max-width:600px){
+ .hero .lead,.creds{display:none}
+ .mchips{display:flex;margin-top:18px}
+ .mchips span{font-size:14.5px}
+ section .lead{display:none}
+ .beat p,.day p,.rules p,.ws .lead{display:none}
+ .beat h3{font-size:24px}
+ .day h3{font-size:22px}
+ .rules{gap:14px;margin-top:28px}.rules h3{font-size:19px}
+ .nums b{font-size:56px}
+ h2{font-size:clamp(32px,9vw,44px)}
+ .band{padding-block:64px}
+}
+.io .rv,.io .beat,.io .inl,.io .tile,.io .day{opacity:.15;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.io .kw span{opacity:0;transform:scale(.9);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.io .in{opacity:1!important;transform:none!important}
 /* reveal: content is always present, it only eases into place */
 @supports (animation-timeline:view()){
  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
@@ -318,6 +354,7 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
     <h1>An investor's eye. A builder's hands.</h1>
     <p class="lead">I'm Jason Le. 10+ years in public and private equity taught me to read a business like an investor. I build working AI systems with a range of AI tools, ChatGPT first among them, then teach owners to run them on their own numbers.</p>
     <p class="creds">CFA charterholder · NYU MBA · Public and private equity · Strategy consulting · Business development</p>
+    <div class="kw mchips"><span>10+ yrs public and private equity</span><span>CFA · NYU MBA</span><span>Builds AI systems himself</span><span>Teaches owners to run them</span></div>
     <div class="row"><a class="btn" href="#story">Follow one owner's story ↓</a><a class="btn ghost" href="#built">See what I've built</a></div>
     </div><div>
 
@@ -580,11 +617,11 @@ const success=["The owner runs the new system alone, without me in the room","On
 
 
   // phones: builds as a tap-to-open list
-  $('acc').innerHTML=projects.map((p,i)=>`<details class="ai"${i===0?' open':''}><summary><small>${String(i+1).padStart(2,'0')}</small><span>${esc(p.n)}${p.main?' <em class="mainb">Recent project</em>':''}</span><i aria-hidden="true">+</i></summary>
-    <div class="ab"><div class="frame"><img src="${shots[p.img]}" alt="${esc(p.n)}: recreated screen with sample data" loading="lazy" width="1800" height="960"></div>
-    <p>${esc(p.desc)}</p><div class="kw">${p.feats.map(([f])=>`<span>${esc(f)}</span>`).join('')}</div>
-    <details class="more"><summary>More details</summary><ul class="feats">${p.feats.map(([f,x])=>`<li><b>${esc(f)}</b><span>${esc(x)}</span></li>`).join('')}</ul></details>
+  $('acc').innerHTML=projects.map((p,i)=>`<details class="tile"><summary><span class="th"><img src="${shots[p.img]}" alt="" loading="lazy" width="1800" height="960"></span><span class="tt">${esc(p.n)}</span>${p.main?'<em class="mainb">Recent project</em>':''}</summary>
+    <div class="ab"><div class="kw">${p.feats.map(([f])=>`<span>${esc(f)}</span>`).join('')}</div>
+    <details class="more"><summary>More details</summary><p>${esc(p.desc)}</p><ul class="feats">${p.feats.map(([f,x])=>`<li><b>${esc(f)}</b><span>${esc(x)}</span></li>`).join('')}</ul></details>
     <div class="for">${esc(p.for.replace(/^For a local business:\s*/,''))}</div></div></details>`).join('');
+  $('acc').addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('tile')||!d.open)return;document.querySelectorAll('#acc .tile[open]').forEach(x=>{if(x!==d)x.open=false});setTimeout(()=>d.scrollIntoView({behavior:still?'auto':'smooth',block:'start'}),60)},true);
   $('consult').innerHTML=consult.map(([t,p])=>`<div class="rv"><h3>${t}</h3></div>`).join('');
   const FK={"Knows AI": ["Builds end to end", "8 build areas", "AI tools daily, ChatGPT first", "Recent: investment research"], "Understands small business": ["10+ yrs public and private equity", "CFA · NYU MBA", "Strategy consulting", "Financial models"], "Practical and collaborative": ["One problem per visit", "Owner runs it alone", "One-page guide", "Low-cost tools"], "Community minded": ["4 days a month", "Monthly workshop", "Plain English", "In person, NYC"]};
   $('fitgrid').innerHTML=fits.map(([q,h,l,href,a])=>`<article class="rv"><div class="q">${q}</div><h3>${h}</h3><div class="kw">${(FK[q]||[]).map(x=>`<span>${x}</span>`).join('')}</div><details class="more"><summary>More details</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a href="${href=='#how'?'#plan':href}">${a} →</a></details></article>`).join('');
@@ -610,6 +647,15 @@ const success=["The owner runs the new system alone, without me in the room","On
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
   // phones: business types as a tap-to-open list
   $('bacc').innerHTML=models.map(([n,m,o],i)=>`<details class="ai"${i===0?' open':''}><summary><span>${esc(n.split(':')[0])}</span><i aria-hidden="true">+</i></summary><div class="ab"><div class="kw"><b class="kh">Money</b>${m.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="kw"><b class="kh">Operations</b>${o.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></details>`).join('');
+  if(!sv&&!still&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('io');
+    const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv,.beat,.inl,.tile,.kw span,.day').forEach((e,i)=>{e.style.transitionDelay=(e.matches('.kw span')?([...e.parentNode.children].indexOf(e)*60):0)+'ms';rio.observe(e)});
+    // catch anything a fast jump skipped past
+    let tk=0;const sweep=()=>{tk=0;document.querySelectorAll('.io .rv:not(.in),.io .beat:not(.in),.io .inl:not(.in),.io .tile:not(.in),.io .kw span:not(.in),.io .day:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*0.94){e.classList.add('in');rio.unobserve(e)}})};
+    addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(sweep)},{passive:true});
+    document.addEventListener('toggle',()=>setTimeout(sweep,30),true);sweep();
+  }
   // progress bar fallback, reveal fallback, counters, typing
   if(!sv){addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true})}
   if(!still){
