@@ -114,8 +114,10 @@ nav .links{display:flex;gap:22px}
 .check i{flex:none;width:22px;height:22px;border-radius:50%;background:#0d0d0d;color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;margin-top:2px}
 @media(max-width:860px){
  .story{grid-template-columns:minmax(0,1fr)}
- .sticky{order:-1;top:62px;height:52vh;z-index:2}
- .beat{min-height:56vh}
+ .sticky{display:none}
+ .beat{min-height:0;opacity:1;padding:36px 0 8px}
+ .inl{display:block!important;margin-top:20px;border-radius:24px;padding:16px}
+ .inl .p3c{display:block}
 }
 
 .cmp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);font-size:14px}
@@ -123,6 +125,7 @@ nav .links{display:flex;gap:22px}
 .cmp b{font-weight:600;border-top:0}
 .cmp span:nth-child(3n+1){color:#6b6b66}
 @media(max-width:860px){.p3c{display:none}.cmp{font-size:13px}}
+.inl{display:none}
 /* builds switcher */
 .switch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px);margin-top:56px;align-items:start}
 .tabs{display:grid;gap:2px;position:sticky;top:90px}
@@ -513,7 +516,7 @@ const success=["The owner runs the new system alone, without me in the room","On
   drawMini($('mini'));drawMini($('mini2'));
 
   // story sheets (sample entertainment center)
-  const raw=[["CARD SALES POS 10/05","+6,480"],["PARTY DEPOSITS 10/05","+1,850"],["US FOODS #2290","-1,742"],["ADP PAYROLL","-9,310"],["QUEENS PLAZA REALTY","-12,500"],["ARCADE MACHINE LEASE","-2,260"],["CON ED","-1,094"]];
+  const raw=[["CARD SALES POS 10/05","+6,480"],["PARTY DEPOSITS 10/05","+1,850"],["FOOD SUPPLIER","-1,742"],["PAYROLL","-9,310"],["RENT, LANDLORD","-12,500"],["ARCADE MACHINE LEASE","-2,260"],["ELECTRIC UTILITY","-1,094"]];
   const cats=["Games","Parties","Food","Labor","Rent","Equipment","Utilities"];
   $('rows0').innerHTML=raw.map(([d,a])=>`<div class="tx"><span>${d}</span><em>?</em><b>${a}</b></div>`).join('');
   $('rows1').innerHTML=raw.map(([d,a],i)=>`<div class="tx"><span>${d}</span><em style="background:${{Games:'#d9f2e4',Parties:'#d9f2e4',Food:'#ffe4d6',Labor:'#dbe9ff',Rent:'#fff0c2',Equipment:'#fff0c2',Utilities:'#eeeeea'}[cats[i]]}">${cats[i]}</em><b>${a}</b></div>`).join('');
@@ -522,6 +525,9 @@ const success=["The owner runs the new system alone, without me in the room","On
   $('cmp').innerHTML=`<div class="cmp"><span></span><b>Bank loan</b><b>Equity investor</b>${[["Monthly cost","$4,100 payment","None"],["Ownership kept","100%","75%"],["Slowest month cash","+$18K","+$42K"],["5-year cost","About $46K interest","25% of profits"]].map(r=>`<span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>`).join('')}</div>`;
   $('checks').innerHTML=["Owner sorts a new month alone","Owner updates the budget and forecast alone","One-page guide saved where they work","Debt and equity options compared on one page"].map(t=>`<div class="check"><i>✓</i><span>${t}</span></div>`).join('');
 
+  // phones and small tablets: show each step's visual inline under its text (no sticky panel)
+  document.querySelectorAll('.panel').forEach(pn=>{const beat=document.querySelector(`.beat[data-p="${pn.dataset.p}"]`);const box=document.createElement('div');box.className='inl grad';box.setAttribute('aria-hidden','true');
+    const c=pn.querySelector('.sheet').cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));box.appendChild(c);beat.appendChild(box)});
   // story scroll: activate beat and panel
   const beats=[...document.querySelectorAll('.beat')],panels=[...document.querySelectorAll('.panel')];
   const setBeat=p=>{beats.forEach(b=>b.classList.toggle('on',b.dataset.p==p));panels.forEach(x=>x.classList.toggle('on',x.dataset.p==p));
