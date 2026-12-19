@@ -227,6 +227,26 @@ nav .links{display:flex;gap:22px}
 .mail:hover{background-size:100% 3px}
 footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 32px}
 
+
+/* section rail */
+.rail{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:25;padding:8px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--line)}
+.rail ol,.fab ol{list-style:none;margin:0;padding:0}
+.rail a{position:relative;display:grid;place-items:center;width:28px;height:28px;text-decoration:none}
+.rail a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute);opacity:.45;transition:transform .25s var(--ease),opacity .25s,background .25s}
+.rail a:hover::before,.rail a:focus-visible::before{opacity:1;transform:scale(1.35)}
+.rail a.on::before{background:var(--hot);opacity:1;transform:scale(1.5)}
+.rail a span{position:absolute;right:36px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font-size:13.5px;background:var(--ink);color:var(--bg);padding:5px 11px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:26;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:opacity .3s,transform .3s var(--ease)}
+.fab button:hover{transform:translateY(-2px)}
+#totop.hide{opacity:0;pointer-events:none;transform:translateY(8px)}
+#jumpbtn{display:none}
+#jumplist{order:-1;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45),0 0 0 1px var(--line);min-width:220px}
+#jumplist a{display:block;padding:11px 14px;border-radius:12px;text-decoration:none;font-size:15.5px}
+#jumplist a.on{background:var(--soft);font-weight:500}
+@media(max-width:860px){.rail{display:none}#jumpbtn{display:block}}
+
 /* reveal: content is always present, it only eases into place */
 @supports (animation-timeline:view()){
  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
@@ -258,7 +278,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   </div>
 </nav>
 
-<header class="band hero">
+<header class="band hero" id="top">
   <div class="wrap">
     <div class="hgrid"><div>
     <a class="ow" href="#fit"><span>For OpenWorks</span>Partner application · New York City →</a>
@@ -404,6 +424,12 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
     <a class="mail" href="mailto:jason.le.consulting@gmail.com">jason.le.consulting@gmail.com</a>
   </div>
 </section>
+<aside class="rail" aria-label="Jump to section"><ol id="rail"></ol></aside>
+<div class="fab">
+  <button id="jumpbtn" aria-expanded="false" aria-controls="jumplist" aria-label="Jump to section">☰</button>
+  <ol id="jumplist" hidden></ol>
+  <button id="totop" aria-label="Back to top">↑</button>
+</div>
 <footer><div class="wrap">Jason Le AI Consulting · New York City</div></footer>
 <script>
 {
@@ -533,6 +559,23 @@ const success=["The owner runs the new system alone, without me in the room","On
 
   $('tl').insertAdjacentHTML('beforeend',steps.map(([d,t,p])=>`<div class="day rv"><div class="d">${d}</div><h3>${t}</h3><p>${p}</p></div>`).join(''));
 
+
+  // section rail, phone jump menu, back to top
+  const secs=[["top","Top"],["story","The story"],["fit","Why OpenWorks"],["built","What I've built"],["plan","Monthly plan"],["workshop","Workshop"],["who","By business"],["principles","How I work"],["contact","Contact"]].filter(([id])=>$(id));
+  $('rail').innerHTML=secs.map(([id,l])=>`<li><a href="#${id}" data-id="${id}" aria-label="${l}"><span>${l}</span></a></li>`).join('');
+  $('jumplist').innerHTML=secs.map(([id,l])=>`<li><a href="#${id}" data-id="${id}">${l}</a></li>`).join('');
+  const jb=$('jumpbtn'),jl=$('jumplist');
+  const closeJ=()=>{jl.hidden=true;jb.setAttribute('aria-expanded','false');jb.textContent='☰'};
+  jb.addEventListener('click',()=>{const open=jl.hidden;jl.hidden=!open;jb.setAttribute('aria-expanded',String(open));jb.textContent=open?'×':'☰'});
+  jl.addEventListener('click',e=>{if(e.target.closest('a'))closeJ()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJ()});
+  document.addEventListener('click',e=>{if(!e.target.closest('.fab'))closeJ()});
+  $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:still?'auto':'smooth'}));
+  const mark=id=>document.querySelectorAll('#rail a,#jumplist a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(([id])=>sio.observe($(id)));
+  const tt=()=>$('totop').classList.toggle('hide',scrollY<600);
+  addEventListener('scroll',tt,{passive:true});tt();mark('top');
   // progress bar fallback, reveal fallback, counters, typing
   if(!sv){addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true})}
   if(!still){
