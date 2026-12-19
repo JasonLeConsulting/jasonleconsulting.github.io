@@ -593,6 +593,33 @@ html{scroll-padding-top:80px!important}
 nav .navrow .owbar .sep{display:inline!important}@media(max-width:860px){nav .navrow .owbar .owt{display:none}}
 @media(max-width:560px){nav .navrow .owbar .wrap{padding:6px 11px!important;font-size:12px}nav .navrow .owbar .owgo{display:none}nav .bt2 small{display:none}html{scroll-padding-top:72px!important}.mscore{top:68px!important}}
 @media(max-width:380px){nav .bt2{display:none}}
+
+/* edge comparison */
+.edge{margin:34px 0 10px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;position:relative}
+.edge .eh,.edge .er,.edge .ef{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1fr));align-items:center}
+.edge .eh{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.edge .eh>span,.edge .er>span,.edge .ef>span{padding:14px 16px;text-align:center}
+.edge .et{text-align:left!important;font-size:16px;font-weight:500;color:var(--ink)}
+.edge .er+.er{border-top:1px solid var(--line)}
+.edge .me{background:linear-gradient(180deg,rgba(255,90,54,.16),rgba(255,90,54,.08));color:#fff}
+.edge .eh .me{color:#ffb38a;font-size:14px}
+.edge .ef .me{color:#ff8a5c;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:10px}
+.edge .ef>span{padding:0}
+.edge .smc{display:none}
+.edge i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:700;font-size:15px}
+.edge i.ck{background:rgba(255,255,255,.1);color:#fff}
+.edge .me i.ck{background:#ff5a36;color:#141414;box-shadow:0 0 0 6px rgba(255,90,54,.18),0 6px 22px -4px rgba(255,90,54,.7)}
+.edge i.no{color:rgba(255,255,255,.28)}
+.edge.in i{animation:edgepop .55s cubic-bezier(.2,1.6,.4,1) var(--d) both}
+@keyframes edgepop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.edge.in .er{animation:edgerow .6s ease both}
+.edge.in .er:nth-child(2){animation-delay:.05s}.edge.in .er:nth-child(3){animation-delay:.15s}.edge.in .er:nth-child(4){animation-delay:.25s}.edge.in .er:nth-child(5){animation-delay:.35s}.edge.in .er:nth-child(6){animation-delay:.45s}
+@keyframes edgerow{from{opacity:0;transform:translateX(calc(var(--dir,1)*-24px))}to{opacity:1;transform:none}}
+.io.still .edge.in i,.io.still .edge.in .er{animation:none}
+.edge .er:hover{background:rgba(255,255,255,.03)}
+.subh.mt{margin-top:46px}
+@media(max-width:700px){.edge .eh,.edge .er,.edge .ef{grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,.75fr))}.edge .lgc{display:none}.edge .smc{display:inline}.edge .eh>span,.edge .er>span{padding:11px 6px}.edge .et{font-size:13.5px;padding-left:14px!important}.edge i{width:24px;height:24px;font-size:12.5px}.edge .eh{font-size:11.5px}.edge .ef .me{font-size:10.5px;padding:8px 2px}}
+.edge .eh,.edge .er,.edge .ef{align-items:stretch}.edge .eh>span,.edge .er>span{display:grid;place-items:center}.edge .et{place-items:center start!important}.edge .ef .me{display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -643,7 +670,7 @@ nav .navrow .owbar .sep{display:inline!important}@media(max-width:860px){nav .na
     <div class="nums">
       <div class="rv"><b data-n="10" data-s="+">10+</b><span>years in investment and asset management</span></div>
       <div class="rv"><b data-n="8">8</b><span>areas where I've built working AI systems</span></div>
-      <div class="rv"><b data-n="3" data-s="+">3+</b><span>years building with AI tools every day, ChatGPT first</span></div>
+      <div class="rv"><b data-n="4" data-s="">4</b><span>years building with AI, since ChatGPT launched</span></div>
       <div class="rv"><b data-n="4">4</b><span>days a month in person, plus a workshop</span></div>
     </div>
   </div>
@@ -653,7 +680,9 @@ nav .navrow .owbar .sep{display:inline!important}@media(max-width:860px){nav .na
   <div class="wrap">
     <div class="kick">Why OpenWorks</div>
     <h2 class="rv">Why I'm a fit for OpenWorks.</h2>
-    <p class="lead rv wide">What OpenWorks looks for in a partner, and the proof I bring to each.</p>
+    <p class="lead rv wide">Most partners bring AI skills or business experience. I bring both, built on deep financial services expertise.</p>
+    <div class="edge rv" id="edge"></div>
+    <h3 class="subh rv mt">What OpenWorks looks for, and the proof I bring to each.</h3>
     <div class="match rv" id="fitgrid"></div>
   </div>
 </section>
@@ -711,7 +740,7 @@ nav .navrow .owbar .sep{display:inline!important}@media(max-width:860px){nav .na
       <div class="rv">
         <p>ChatGPT handles a lot of finance work directly. When an owner needs more, I build a simple system around it.</p>
         <div class="kw"><span>One record of their numbers</span><span>Clear visuals</span><span>Fits how they run</span><span>Tools they already have</span></div>
-        <details class="more"><summary>More details</summary><p>I build with a range of AI tools and have used AI tools every day for 3+ years. For owners, ChatGPT is the foundation: their research, analysis, drafting and automations run in a tool they already know and can afford, with other AI tools added only where they clearly help. When they need more, the system gives them one reliable record of their numbers, visuals they can read at a glance, and a setup shaped around how they actually run the business.</p></details>
+        <details class="more"><summary>More details</summary><p>I build with a range of AI tools and have used AI tools every day since ChatGPT launched in 2022. For owners, ChatGPT is the foundation: their research, analysis, drafting and automations run in a tool they already know and can afford, with other AI tools added only where they clearly help. When they need more, the system gives them one reliable record of their numbers, visuals they can read at a glance, and a setup shaped around how they actually run the business.</p></details>
       </div>
     </div>
   </div>
@@ -786,7 +815,7 @@ const consult=[
     ["Management presentations","Decks that turn the numbers into a clear story for partners, lenders or a team."]
   ];
 const fits=[
-    ["Knows AI","Technical capability",["Recent build: an AI platform for investment research and portfolio management","Builds complete AI systems alone: agents, databases and front ends","Working systems across eight areas, from forecasting to research agents","3+ years using AI tools every day, ChatGPT first"],"#built","See the builds"],
+    ["Knows AI","Technical capability",["Recent build: an AI platform for investment research and portfolio management","Builds complete AI systems alone: agents, databases and front ends","Working systems across eight areas, from forecasting to research agents","Using ChatGPT since it launched in 2022, AI tools every day"],"#built","See the builds"],
     ["Understands small business","Business judgment",["10+ years in finance, investment and asset management","CFA and NYU MBA; strategy consulting and business development","Financial models, forecasts and management presentations for owners"],"#who","What I'd build, by business"],
     ["Practical and collaborative","Teaches owners to run it",["One problem per visit, solved on the owner's real numbers","Owner runs it alone before I leave, with a one-page guide","Free or low-cost tools they already have"],"#plan","The monthly plan"],
     ["Community minded","In person, in New York",["Committed to 4 full days a month in person, anywhere in New York City","A monthly workshop ready to run: AI for your business numbers","Plain English, no jargon, and owners never depend on me"],"#plan","The monthly plan"]
@@ -835,8 +864,13 @@ const success=["The owner runs the new system alone, without me in the room","On
   $('acc').addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('tile')||!d.open)return;document.querySelectorAll('#acc .tile[open]').forEach(x=>{if(x!==d)x.open=false});setTimeout(()=>d.scrollIntoView({behavior:still?'auto':'smooth',block:'start'}),60)},true);
   $('consult').innerHTML=consult.map(([t,p],i)=>`<div class="rv"><small>${String(i+1).padStart(2,'0')}</small><h3>${t}</h3><p>${p}</p></div>`).join('');
   const FK={"Knows AI": ["Builds end to end", "8 build areas", "AI tools daily, ChatGPT first", "Recent: investment research"], "Understands small business": ["10+ yrs public and private equity", "CFA · NYU MBA", "Strategy consulting", "Financial models"], "Practical and collaborative": ["One problem per visit", "Owner runs it alone", "One-page guide", "Low-cost tools"], "Community minded": ["4 days a month", "Monthly workshop", "Plain English", "In person, NYC"]};
-  const MATCH=[["Knows AI", "I build and ship AI tools myself", "#c6e0ff", "<path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>", [["Built end to end:", "8 working AI systems, from forecasting to research agents", "8 AI systems built end to end"], ["Recent:", "an AI platform for investment research and portfolio management", "Recent: investment research platform"], ["Daily user:", "AI tools every day for 3+ years, ChatGPT first", "AI tools daily for 3+ years"]], "#built", "See the builds"], ["Understands small business", "I read a business like an investor", "#ffd3bd", "<path d=\"M3 10l1.5-5h15L21 10\"/><path d=\"M4 10v10h16V10\"/><path d=\"M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0\"/><path d=\"M10 20v-5h4v5\"/>", [["Investor's training:", "10+ years in public and private equity, CFA, NYU MBA", "10+ yrs equity \u00b7 CFA \u00b7 NYU MBA"], ["Owner-side work:", "forecasts, Excel models and management decks for owners", "Forecasts and models for owners"], ["Real engagement:", "budgeting and debt vs equity financing for a family entertainment center", "Real case: debt vs equity financing"]], "#who", "What I'd build, by business"], ["Practical and collaborative", "Owners run it alone after I leave", "#cdeedd", "<path d=\"M9 11l3 3 8-8\"/><path d=\"M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9\"/>", [["One problem per visit,", "solved on the owner's real numbers", "One problem per visit"], ["Owner runs it alone", "before I leave, with a one-page guide", "Owner runs it alone"], ["Low-cost tools", "they already pay for come first", "Low-cost tools first"]], "#plan", "The monthly plan"], ["Community minded", "In person, in New York City", "#ffe7a3", "<path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>", [["4 full days a month", "in person, anywhere in New York City", "4 days a month in person, NYC"], ["A monthly workshop", "ready to run: AI for your business numbers", "Monthly workshop ready to run"], ["Plain English,", "no jargon, and owners never depend on me", "Plain English, no dependence"]], "#plan", "The monthly plan"]];
+  const MATCH=[["Knows AI", "I build and ship AI tools myself", "#c6e0ff", "<path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>", [["Built end to end:", "8 working AI systems, from forecasting to research agents", "8 AI systems built end to end"], ["Recent:", "an AI platform for investment research and portfolio management", "Recent: investment research platform"], ["Since day one:", "using ChatGPT since it launched in 2022, AI tools every day", "ChatGPT since launch, 2022"]], "#built", "See the builds"], ["Understands small business", "I read a business like an investor", "#ffd3bd", "<path d=\"M3 10l1.5-5h15L21 10\"/><path d=\"M4 10v10h16V10\"/><path d=\"M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0\"/><path d=\"M10 20v-5h4v5\"/>", [["Investor's eye:", "10+ years analyzing companies in public and private equity", "10+ yrs analyzing companies"], ["How businesses work:", "CFA and NYU MBA, strategy consulting, forecasts and models for owners", "CFA \u00b7 NYU MBA \u00b7 consulting"], ["Real engagement:", "budgeting and debt vs equity financing for a family entertainment center", "Real case: debt vs equity financing"]], "#who", "What I'd build, by business"], ["Practical and collaborative", "Owners run it alone after I leave", "#cdeedd", "<path d=\"M9 11l3 3 8-8\"/><path d=\"M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9\"/>", [["One problem per visit,", "solved on the owner's real numbers", "One problem per visit"], ["Owner runs it alone", "before I leave, with a one-page guide", "Owner runs it alone"], ["Low-cost tools", "they already pay for come first", "Low-cost tools first"]], "#plan", "The monthly plan"], ["Community minded", "In person, in New York City", "#ffe7a3", "<path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>", [["Here to help local businesses grow:", "4 full days a month in person, anywhere in New York City", "4 days a month in person, NYC"], ["A monthly workshop", "ready to run: AI for your business numbers", "Monthly workshop ready to run"], ["Plain English,", "no jargon, and owners never depend on me", "Plain English, no dependence"]], "#plan", "The monthly plan"]];
   $('fitgrid').innerHTML=`<div class="mscore" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="trk"/><circle cx="18" cy="18" r="15" class="arc" id="marc"/></svg><span><b id="mcount">0</b> of 4 criteria met</span></div><div class="mhead"><span>What OpenWorks looks for</span><span>What I bring</span></div>`+MATCH.map(([q,s,c,ic,pts,href,a],i)=>`<div class="mrow" style="--t:${c}"><i class="mline"></i><div class="mq"><small>${String(i+1).padStart(2,'0')}</small><span class="mic" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><div><h3>${q}</h3><p>${s}</p></div></div><div class="mp"><ul>${pts.map(([k,v,s])=>`<li><i aria-hidden="true">✓</i><span class="lg"><b>${k}</b> ${v}</span><span class="sm">${s}</span></li>`).join('')}</ul><a href="${href}">${a} →</a></div></div>`).join('');
+
+
+  {const cols=[["Typical AI helper","AI helper"],["Typical finance advisor","Finance pro"],["Jason Le","Me"]];
+   const rows=[["Uses AI every day, since ChatGPT launched",[1,0,1]],["Builds working AI software myself",[1,0,1]],["Deep technical knowledge of financial services",[0,1,1]],["Reads a business like an investor (CFA, MBA)",[0,1,1]],["Teaches owners to run it, then steps back",[0,0,1]]];
+   $('edge').innerHTML=`<div class="eh"><span></span>${cols.map((c,i)=>`<span class="${i==2?'me':''}"><b class="lgc">${c[0]}</b><b class="smc">${c[1]}</b></span>`).join('')}</div>`+rows.map(([r,v],ri)=>`<div class="er"><span class="et">${r}</span>${v.map((x,ci)=>`<span class="${ci==2?'me':''}"><i class="${x?'ck':'no'}" style="--d:${(ri*3+ci)*55}ms" aria-label="${x?'yes':'no'}">${x?'✓':'–'}</i></span>`).join('')}</div>`).join('')+`<div class="ef"><span></span><span></span><span></span><span class="me">All five</span></div>`;}
 
   // business picker
   const short=n=>n.split(':')[0];
