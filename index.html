@@ -161,6 +161,36 @@ nav .links{display:flex;gap:22px}
 }
 
 .mainb{font-style:normal;font-size:12px;font-weight:500;background:var(--hot);color:#fff;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+
+/* keywords + more */
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.kw span{font-size:14px;border-radius:999px;padding:5px 12px;background:var(--soft);color:var(--ink)}
+.fit .kw span{background:var(--soft)}
+.kw.on-grad span{background:rgba(255,255,255,.85);color:#0d0d0d}
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+details.more summary::-webkit-details-marker,.ai summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-size:18px;line-height:1}
+details.more[open] summary::after{content:"−"}
+details.more[open]{animation:fadeup .35s var(--ease)}
+.show details.more summary{color:#0d0d0d}
+/* phone builds accordion */
+.acc{display:none;margin-top:32px;border-top:1px solid var(--line)}
+.ai{border-bottom:1px solid var(--line)}
+.ai>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;padding:16px 2px;font-size:17px;min-height:44px}
+.ai>summary small{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.ai>summary span{flex:1}
+.ai>summary i{font-style:normal;font-size:22px;line-height:1;color:var(--mute);transition:transform .25s var(--ease)}
+.ai[open]>summary i{transform:rotate(45deg)}
+.ai[open]>summary{font-weight:500}
+.ab{padding:0 0 20px}
+.ab .frame{border-radius:12px;overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.45);margin-bottom:14px}
+.ab .frame img{display:block;width:100%;height:auto}
+.ab p{color:var(--mute);margin:0 0 4px}
+.ab .for{margin-top:10px;font-size:15.5px}
+.ab .feats li span{display:block}
+@media(max-width:860px){.switch{display:none}.acc{display:block}}
+.consult h3{font-size:clamp(18px,1.6vw,21px)}
 /* consulting */
 .consult{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line)}
 @media(max-width:900px){.consult{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -169,9 +199,9 @@ nav .links{display:flex;gap:22px}
 .consult p{color:var(--mute);font-size:15.5px}
 
 /* fit */
-.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px;align-items:start}
 @media(max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
-.fit article{border-radius:24px;padding:clamp(22px,3vw,36px);background:var(--soft);transition:transform .35s var(--ease)}
+.fit article{border-radius:24px;padding:clamp(22px,3vw,36px);background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -18px rgba(0,0,0,.18);transition:transform .35s var(--ease)}
 .fit article:hover{transform:translateY(-4px)}
 .fit .q{font-size:14px;color:var(--mute);margin-bottom:8px}
 .fit h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:14px}
@@ -242,7 +272,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
 .rail a span{position:absolute;right:36px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font-size:13.5px;background:var(--ink);color:var(--bg);padding:5px 11px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
 .rail a:hover span,.rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:26;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.fab button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:opacity .3s,transform .3s var(--ease)}
+.fab button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.22);transition:opacity .3s,transform .3s var(--ease)}
 .fab button:hover{transform:translateY(-2px)}
 #totop.hide{opacity:0;pointer-events:none;transform:translateY(8px)}
 #jumpbtn{display:none}
@@ -318,14 +348,14 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   <div class="wrap">
     <div class="kick">The story</div>
     <h2 class="rv">One owner, one question, one system they keep.</h2>
-    <p class="lead rv">How I work with one owner: budget, financial analysis and the financing decision. Based on a real engagement with a family entertainment center, with games and food. The business is unnamed and the numbers are illustrative.</p>
+    <p class="lead rv">Budget, financial analysis and a funding decision. Based on a real engagement with a family entertainment center; numbers are illustrative.</p>
     <div class="story">
       <div class="beats" id="beats">
-        <div class="beat on" data-p="0"><div class="n">1 · The question</div><h3>A growing business and a funding decision.</h3><p>The owner runs a busy center, with arcade games, parties and a food counter, from memory and a bank statement. They want to expand, and the question is how to pay for it: take on debt, or bring in an equity investor.</p></div>
-        <div class="beat" data-p="1"><div class="n">2 · Sort the money</div><h3>AI sorts every line into plain categories.</h3><p>Game cards, parties, food, payroll, rent, machine leases. The owner checks a few rows, and the AI learns from each one they confirm.</p></div>
-        <div class="beat" data-p="2"><div class="n">3 · Budget and analysis</div><h3>Build the budget and see what really earns.</h3><p>Margin by revenue line shows what to push, what to reprice and what quietly loses money, and sets the realistic budget the expansion has to fit inside.</p></div>
-        <div class="beat" data-p="3"><div class="n">4 · Debt or equity</div><h3>Choose the right money, like an investor would.</h3><p>Both options go side by side: what each costs, how much ownership the owner keeps, and whether cash stays positive through the slowest months.</p></div>
-        <div class="beat" data-p="4"><div class="n">5 · Hand it over</div><h3>The owner runs it alone before I leave.</h3><p>The budget and the financing model stay with the owner, in tools they already have, with a one-page guide to update them as the business changes.</p></div>
+        <div class="beat on" data-p="0"><div class="n">1 · The question</div><h3>A growing business and a funding decision.</h3><p>Games, parties and food, run from memory and a bank statement. Expand with debt or equity?</p></div>
+        <div class="beat" data-p="1"><div class="n">2 · Sort the money</div><h3>AI sorts every line into plain categories.</h3><p>Game cards, parties, food, payroll, rent. The AI learns from each row the owner confirms.</p></div>
+        <div class="beat" data-p="2"><div class="n">3 · Budget and analysis</div><h3>Build the budget and see what really earns.</h3><p>Margin by revenue line sets a realistic budget for the expansion.</p></div>
+        <div class="beat" data-p="3"><div class="n">4 · Debt or equity</div><h3>Choose the right money, like an investor would.</h3><p>Cost, ownership kept, and cash in the slowest month, side by side.</p></div>
+        <div class="beat" data-p="4"><div class="n">5 · Hand it over</div><h3>The owner runs it alone before I leave.</h3><p>The budget and financing model stay with the owner, with a one-page guide.</p></div>
       </div>
       <div class="sticky grad" aria-hidden="true">
         <div class="panel on" data-p="0"><div class="sheet"><h4>Bank export</h4><div class="s">October · sample entertainment center</div><div id="rows0"></div></div></div>
@@ -342,7 +372,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   <div class="wrap">
     <div class="kick">Why OpenWorks</div>
     <h2 class="rv">Why I'm a fit for OpenWorks.</h2>
-    <p class="lead rv">OpenWorks looks for people who know AI, understand small businesses, and care about their community. Here is the evidence for each.</p>
+    <p class="lead rv">Knows AI. Understands small business. Cares about community.</p>
     <div class="fit" id="fitgrid"></div>
   </div>
 </section>
@@ -351,11 +381,12 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   <div class="wrap">
     <div class="kick">Proof</div>
     <h2 class="rv">What I've built with AI.</h2>
-    <p class="lead rv">Working systems, built end to end by me: database, AI agents and front end. My most recent project is an AI platform for investment research and portfolio management, close to where I've spent my career. Screens are recreated from my apps with sample data, so no personal or client numbers are shown.</p>
+    <p class="lead rv">Built end to end by me. Recent focus: investment research and portfolio management. Screens use sample data.</p>
     <div class="switch">
       <div class="tabs" role="tablist" aria-label="Builds" id="tabs"></div>
       <div class="show grad" role="tabpanel" id="show" aria-live="polite"></div>
     </div>
+    <div class="acc" id="acc"></div>
     <p class="subh">Consulting work for owners. Alongside the AI builds, I've done many consulting projects that help owners think strategically before a big decision.</p>
     <div class="consult" id="consult"></div>
   </div>
@@ -367,7 +398,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   <div class="wrap">
     <div class="kick">As a partner</div>
     <h2 class="rv">My plan for each month.</h2>
-    <p class="lead rv">Four full days in person with local owners, plus one community workshop. One problem, solved properly, then handed over.</p>
+    <p class="lead rv">4 days in person + 1 workshop a month. One problem, solved, handed over.</p>
     <div class="tl" id="tl"><span class="fill"></span></div>
   </div>
 </section>
@@ -378,13 +409,13 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
       <div>
         <div class="kick" style="color:#3c3c38">Monthly community workshop</div>
         <h2 style="font-size:clamp(30px,3.8vw,50px)">AI for your business numbers.</h2>
-        <p class="lead">Budget, forecast and expenses with ChatGPT and other AI tools. A hands-on session for owners who run their business from bank statements and memory. Everyone works on their own numbers, in plain English, and leaves thinking about their business the way an investor would.</p>
+        <p class="lead">Budget, forecast and expenses with ChatGPT and other AI tools. Owners work on their own numbers, in plain English.</p>
       </div>
       <ol>
-        <li><b>Sort the money.</b> Turn a bank export into clear categories of income and expenses.</li>
-        <li><b>Build the budget.</b> See where money is made and lost, product by product or service by service.</li>
-        <li><b>Look ahead.</b> Make a cash forecast that shows tight months before they arrive.</li>
-        <li><b>Decide like an investor.</b> Test one big decision, such as a hire, a price change or new equipment, before committing.</li>
+        <li><b>Sort the money</b> from a bank export</li>
+        <li><b>Build the budget</b> by product or service</li>
+        <li><b>Look ahead</b> with a cash forecast</li>
+        <li><b>Decide like an investor</b> on one big move</li>
       </ol>
     </div>
   </div>
@@ -394,7 +425,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   <div class="wrap">
     <div class="kick">For every kind of business</div>
     <h2 class="rv">Pick a business. See what I'd build.</h2>
-    <p class="lead rv">Every business has a money side and an operations side. I lead with the money side, where my experience is deepest, and automate the repetitive work around it.</p>
+    <p class="lead rv">Money side first, where my experience is deepest. Repetitive operations automated around it.</p>
     <div class="chips" id="chips" role="group" aria-label="Business type"></div>
     <div class="biz grad" id="biz" aria-live="polite"></div>
   </div>
@@ -412,9 +443,9 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
     <div class="gpt">
       <div class="big rv">ChatGPT first, so owners keep using it after I leave.</div>
       <div class="rv">
-        <p>I build with a range of AI tools and have used ChatGPT every day since it launched. For owners, ChatGPT is the foundation: their research, analysis, drafting and automations run in a tool they already know and can afford, with other AI tools added only where they clearly help.</p>
-        <p>ChatGPT already handles a lot of finance work directly. When an owner needs more, I build a simple system around it: one reliable record of their numbers, clear visuals they can read at a glance, and a setup shaped around how they actually run the business.</p>
-        <p style="margin:0;font-size:15px">I always start with the tools they already have and pick the simplest option that works.</p>
+        <p>ChatGPT handles a lot of finance work directly. When an owner needs more, I build a simple system around it.</p>
+        <div class="kw"><span>One record of their numbers</span><span>Clear visuals</span><span>Fits how they run</span><span>Tools they already have</span></div>
+        <details class="more"><summary>More details</summary><p>I build with a range of AI tools and have used ChatGPT every day since it launched. For owners, ChatGPT is the foundation: their research, analysis, drafting and automations run in a tool they already know and can afford, with other AI tools added only where they clearly help. When they need more, the system gives them one reliable record of their numbers, visuals they can read at a glance, and a setup shaped around how they actually run the business.</p></details>
       </div>
     </div>
   </div>
@@ -540,8 +571,9 @@ const success=["The owner runs the new system alone, without me in the room","On
   $('tabs').innerHTML=projects.map((p,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}" aria-controls="show" data-i="${i}"><small>${String(i+1).padStart(2,'0')}</small><span>${esc(p.n)}${p.main?' <em class="mainb">Recent project</em>':''}</span></button>`).join('');
   const show=i=>{const p=projects[i];
     $('show').innerHTML=`<div class="anim-in"><div class="frame"><img src="${shots[p.img]}" alt="${esc(p.n)}: recreated screen with sample data" loading="${i?'lazy':'eager'}" width="1800" height="960"></div>
-    <div class="info" style="color:#0d0d0d"><div>${p.main?'<em class="mainb" style="margin:0 0 10px;display:inline-block">Recent project</em>':''}<h3>${esc(p.n)}</h3><p class="desc" style="color:#3c3c38">${esc(p.desc)}</p>${p.flow?`<div class="flow">${p.flow.map(f=>`<span style="border-color:rgba(0,0,0,.18)">${esc(f)}</span>`).join('')}</div>`:''}</div>
-    <ul class="feats">${p.feats.map(([t,d])=>`<li style="border-color:rgba(0,0,0,.12)"><b>${esc(t)}</b><span style="color:#3c3c38">${esc(d)}</span></li>`).join('')}</ul>
+    <div class="info" style="color:#0d0d0d"><div><h3>${esc(p.n)}</h3><p class="desc" style="color:#3c3c38">${esc(p.desc)}</p></div>
+    <div><div class="kw on-grad">${p.feats.map(([f])=>`<span>${esc(f)}</span>`).join('')}</div>
+    <details class="more"><summary>More details</summary>${p.flow?`<div class="flow">${p.flow.map(f=>`<span style="border-color:rgba(0,0,0,.18)">${esc(f)}</span>`).join('')}</div>`:''}<ul class="feats">${p.feats.map(([f,x])=>`<li style="border-color:rgba(0,0,0,.12)"><b>${esc(f)}</b><span style="color:#3c3c38">${esc(x)}</span></li>`).join('')}</ul></details></div>
     <div class="for" style="background:rgba(255,255,255,.8)">${esc(p.for.replace(/^For a local business:\s*/,''))}</div></div></div>`;
     document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
     $('show').setAttribute('aria-labelledby','tab'+i)};
@@ -552,8 +584,16 @@ const success=["The owner runs the new system alone, without me in the room","On
   // preload the other screenshots once the page is idle
   addEventListener('load',()=>setTimeout(()=>projects.forEach(p=>{const im=new Image();im.src=shots[p.img]}),800));
 
-  $('consult').innerHTML=consult.map(([t,p])=>`<div class="rv"><h3>${t}</h3><p>${p}</p></div>`).join('');
-  $('fitgrid').innerHTML=fits.map(([q,h,l,href,a])=>`<article class="rv"><div class="q">${q}</div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a href="${href=='#how'?'#plan':href}">${a} →</a></article>`).join('');
+
+  // phones: builds as a tap-to-open list
+  $('acc').innerHTML=projects.map((p,i)=>`<details class="ai"${i===0?' open':''}><summary><small>${String(i+1).padStart(2,'0')}</small><span>${esc(p.n)}${p.main?' <em class="mainb">Recent project</em>':''}</span><i aria-hidden="true">+</i></summary>
+    <div class="ab"><div class="frame"><img src="${shots[p.img]}" alt="${esc(p.n)}: recreated screen with sample data" loading="lazy" width="1800" height="960"></div>
+    <p>${esc(p.desc)}</p><div class="kw">${p.feats.map(([f])=>`<span>${esc(f)}</span>`).join('')}</div>
+    <details class="more"><summary>More details</summary><ul class="feats">${p.feats.map(([f,x])=>`<li><b>${esc(f)}</b><span>${esc(x)}</span></li>`).join('')}</ul></details>
+    <div class="for">${esc(p.for.replace(/^For a local business:\s*/,''))}</div></div></details>`).join('');
+  $('consult').innerHTML=consult.map(([t,p])=>`<div class="rv"><h3>${t}</h3></div>`).join('');
+  const FK={"Knows AI": ["Builds end to end", "8 build areas", "AI tools daily, ChatGPT first", "Recent: investment research"], "Understands small business": ["10+ yrs public and private equity", "CFA · NYU MBA", "Strategy consulting", "Financial models"], "Practical and collaborative": ["One problem per visit", "Owner runs it alone", "One-page guide", "Low-cost tools"], "Community minded": ["4 days a month", "Monthly workshop", "Plain English", "In person, NYC"]};
+  $('fitgrid').innerHTML=fits.map(([q,h,l,href,a])=>`<article class="rv"><div class="q">${q}</div><h3>${h}</h3><div class="kw">${(FK[q]||[]).map(x=>`<span>${x}</span>`).join('')}</div><details class="more"><summary>More details</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a href="${href=='#how'?'#plan':href}">${a} →</a></details></article>`).join('');
 
   // business picker
   const short=n=>n.split(':')[0];
