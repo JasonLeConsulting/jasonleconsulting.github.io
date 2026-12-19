@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jason Le AI Consulting</title>
+<title>Jason Le AI Consulting · OpenWorks partner application</title>
+<meta name="description" content="Jason Le, CFA, NYU MBA: 10+ years in public and private equity. Applying to be an OpenWorks partner in New York City, building AI systems for small businesses, ChatGPT first.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jasonleconsulting.github.io/">
+<meta property="og:title" content="Jason Le AI Consulting · OpenWorks partner application">
+<meta property="og:description" content="An investor's eye. A builder's hands. AI systems for New York small businesses, ChatGPT first.">
+<meta property="og:image" content="https://jasonleconsulting.github.io/shots/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0d0d'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EJL%3C/text%3E%3Ccircle cx='51' cy='14' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -350,6 +360,20 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
  *,*::before,*::after{animation:none!important;transition:none!important}
  .beat{opacity:1}
 }
+/* section rail, large screens only */
+.rail{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:25;padding:8px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--line);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.rail{min-height:0!important;height:auto!important}
+.rail.show{opacity:1;pointer-events:auto}
+.rail ol{list-style:none;margin:0;padding:0;position:relative}
+.rail a{position:relative;display:grid;place-items:center;width:28px;height:30px;text-decoration:none}
+.rail a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.4;transition:transform .3s var(--ease),opacity .3s,background .3s}
+.rail a:hover::before,.rail a:focus-visible::before{opacity:1;transform:scale(1.4)}
+.rail a.on::before{background:var(--hot);opacity:1;transform:scale(1.6)}
+.rail a span{position:absolute;right:38px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font-size:13px;font-weight:500;background:var(--ink);color:var(--bg);padding:5px 11px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media(max-width:1180px){.rail{display:none}}
+.ow span{white-space:nowrap;flex:none}.ow em{font-style:normal}.ows{display:none}
+@media(max-width:560px){.owl{display:none}.ows{display:inline}.ow{white-space:nowrap;border-radius:999px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -358,7 +382,6 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
   <div class="wrap">
     <b>Jason Le AI Consulting <span class="navtag">· OpenWorks application</span></b>
     <span class="links">
-      <a href="#story">The story</a>
       <a href="#fit">Why OpenWorks</a>
       <a href="#built">What I've built</a>
       <a href="#plan">Monthly plan</a>
@@ -367,19 +390,19 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
     <button class="menu" id="menubtn" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <div class="drop" id="menu" hidden>
-    <a href="#story">The story</a><a href="#fit">Why OpenWorks</a><a href="#built">What I've built</a><a href="#plan">Monthly plan</a><a href="#workshop">Workshop</a><a href="#who">By business</a><a href="#principles">How I work</a><a href="#contact">Contact</a>
+    <a href="#fit">Why OpenWorks</a><a href="#built">What I've built</a><a href="#plan">Monthly plan</a><a href="#workshop">Workshop</a><a href="#who">By business</a><a href="#principles">How I work</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="hgrid"><div>
-    <a class="ow" href="#fit"><span>For OpenWorks</span>Partner application · New York City →</a>
-    <h1>An investor's eye. A builder's hands.</h1>
+    <a class="ow" href="#fit"><span>For OpenWorks</span><em class="owl">Partner application · New York City →</em><em class="ows">Partner application · NYC →</em></a>
+    <h1>An investor's eye.<br> A builder's hands.</h1>
     <p class="lead">I'm Jason Le. 10+ years in public and private equity taught me to read a business like an investor. I build working AI systems with a range of AI tools, ChatGPT first among them, then teach owners to run them on their own numbers.</p>
     <p class="creds">CFA charterholder · NYU MBA · Public and private equity · Strategy consulting · Business development</p>
     <div class="kw mchips"><span>10+ yrs public and private equity</span><span>CFA · NYU MBA</span><span>Builds AI systems himself</span><span>Teaches owners to run them</span></div>
-    <div class="row"><a class="btn" href="#story">Follow one owner's story ↓</a><a class="btn ghost" href="#built">See what I've built</a></div>
+    <div class="row"><a class="btn" href="#fit">Why I'm a fit ↓</a><a class="btn ghost" href="#built">See what I've built</a></div>
     </div><div>
 
     <div class="stage-hero grad" aria-label="Illustrative example of an owner's question and the answer">
@@ -392,7 +415,7 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
         </div>
       </div>
     </div>
-    <p class="note">Based on a real engagement. Numbers are illustrative.</p>
+    <p class="note">Based on a real engagement: budgeting, financial analysis and debt vs equity financing. Numbers are illustrative.</p>
     </div></div>
 
     <div class="nums">
@@ -403,30 +426,6 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
     </div>
   </div>
 </header>
-
-<section class="band" id="story" style="padding-top:0">
-  <div class="wrap">
-    <div class="kick">The story</div>
-    <h2 class="rv">One owner, one question, one system they keep.</h2>
-    <p class="lead rv">Budget, financial analysis and a funding decision. Based on a real engagement with a family entertainment center; numbers are illustrative.</p>
-    <div class="story">
-      <div class="beats" id="beats">
-        <div class="beat on" data-p="0"><div class="n">1 · The question</div><h3>A growing business and a funding decision.</h3><p>Games, parties and food, run from memory and a bank statement. Expand with debt or equity?</p></div>
-        <div class="beat" data-p="1"><div class="n">2 · Sort the money</div><h3>AI sorts every line into plain categories.</h3><p>Game cards, parties, food, payroll, rent. The AI learns from each row the owner confirms.</p></div>
-        <div class="beat" data-p="2"><div class="n">3 · Budget and analysis</div><h3>Build the budget and see what really earns.</h3><p>Margin by revenue line sets a realistic budget for the expansion.</p></div>
-        <div class="beat" data-p="3"><div class="n">4 · Debt or equity</div><h3>Choose the right money, like an investor would.</h3><p>Cost, ownership kept, and cash in the slowest month, side by side.</p></div>
-        <div class="beat" data-p="4"><div class="n">5 · Hand it over</div><h3>The owner runs it alone before I leave.</h3><p>The budget and financing model stay with the owner, with a one-page guide.</p></div>
-      </div>
-      <div class="sticky grad" aria-hidden="true">
-        <div class="panel on" data-p="0"><div class="sheet"><h4>Bank export</h4><div class="s">October · sample entertainment center</div><div id="rows0"></div></div></div>
-        <div class="panel" data-p="1"><div class="sheet"><h4>Sorted by AI</h4><div class="s">October · sample entertainment center</div><div id="rows1"></div></div></div>
-        <div class="panel" data-p="2"><div class="sheet"><h4>Budget: margin by revenue line</h4><div class="s">Sample entertainment center, after direct costs</div><div id="bars2"></div></div></div>
-        <div class="panel" data-p="3"><div class="sheet"><h4>Funding the expansion: debt or equity?</h4><div class="s">Illustrative numbers</div><div id="cmp"></div><div class="p3c"><div class="s" style="margin:14px 0 6px">Cumulative cash with the loan, 24 months</div><div class="mini-wrap"><div class="mini" id="mini2" style="height:90px"></div></div><div style="margin-top:12px"><span class="tag">Pays back in month 14</span></div></div></div></div>
-        <div class="panel" data-p="4"><div class="sheet"><h4>Handover checklist</h4><div class="s">Before I leave</div><div id="checks"></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="fit" style="background:var(--soft)">
   <div class="wrap">
@@ -520,6 +519,7 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
     <a class="mail" href="mailto:jason.le.consulting@gmail.com">jason.le.consulting@gmail.com</a>
   </div>
 </section>
+<aside class="rail" aria-label="Jump to section"><ol id="rail"></ol></aside>
 <footer><div class="wrap"><span>Jason Le AI Consulting · New York City</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
 {
@@ -599,27 +599,7 @@ const success=["The owner runs the new system alone, without me in the room","On
     el.style.alignItems='stretch';
     el.innerHTML=cash.map((v,i)=>{const h=Math.abs(v)/(pos+neg)*100;return `<span style="flex:1;position:relative;display:block"><i class="${v>=0?'pos':''}${i===13?' pb':''}" style="position:absolute;left:0;right:0;${v>=0?`bottom:${(neg/(pos+neg))*100}%;border-radius:3px 3px 0 0`:`top:${(pos/(pos+neg))*100}%;border-radius:0 0 3px 3px;transform-origin:top`};height:${Math.max(h,1)}%;transition-delay:${i*35}ms"></i></span>`}).join('');
     const zl=document.createElement('div');zl.className='mini-zero';zl.style.top=(pos/(pos+neg))*100+'%';el.parentNode.appendChild(zl)};
-  drawMini($('mini'));drawMini($('mini2'));
-
-  // story sheets (sample entertainment center)
-  const raw=[["CARD SALES POS 10/05","+6,480"],["PARTY DEPOSITS 10/05","+1,850"],["FOOD SUPPLIER","-1,742"],["PAYROLL","-9,310"],["RENT, LANDLORD","-12,500"],["ARCADE MACHINE LEASE","-2,260"],["ELECTRIC UTILITY","-1,094"]];
-  const cats=["Games","Parties","Food","Labor","Rent","Equipment","Utilities"];
-  $('rows0').innerHTML=raw.map(([d,a])=>`<div class="tx"><span>${d}</span><em>?</em><b>${a}</b></div>`).join('');
-  $('rows1').innerHTML=raw.map(([d,a],i)=>`<div class="tx"><span>${d}</span><em style="background:${{Games:'#d9f2e4',Parties:'#d9f2e4',Food:'#ffe4d6',Labor:'#dbe9ff',Rent:'#fff0c2',Equipment:'#fff0c2',Utilities:'#eeeeea'}[cats[i]]}">${cats[i]}</em><b>${a}</b></div>`).join('');
-  const mg=[["Arcade game cards",78],["Birthday parties",52],["Laser tag",64],["Pizza and snacks",34],["Drinks",71],["Prize counter",18]];
-  $('bars2').innerHTML=mg.map(([n,v])=>`<div class="bar${v<25?' low':''}"><span style="text-align:left">${n}</span><div><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join('');
-  $('cmp').innerHTML=`<div class="cmp"><span></span><b>Bank loan</b><b>Equity investor</b>${[["Monthly cost","$4,100 payment","None"],["Ownership kept","100%","75%"],["Slowest month cash","+$18K","+$42K"],["5-year cost","About $46K interest","25% of profits"]].map(r=>`<span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>`).join('')}</div>`;
-  $('checks').innerHTML=["Owner sorts a new month alone","Owner updates the budget and forecast alone","One-page guide saved where they work","Debt and equity options compared on one page"].map(t=>`<div class="check"><i>✓</i><span>${t}</span></div>`).join('');
-
-  // phones and small tablets: show each step's visual inline under its text (no sticky panel)
-  document.querySelectorAll('.panel').forEach(pn=>{const beat=document.querySelector(`.beat[data-p="${pn.dataset.p}"]`);const box=document.createElement('div');box.className='inl grad';box.setAttribute('aria-hidden','true');
-    const c=pn.querySelector('.sheet').cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));box.appendChild(c);beat.appendChild(box)});
-  // story scroll: activate beat and panel
-  const beats=[...document.querySelectorAll('.beat')],panels=[...document.querySelectorAll('.panel')];
-  const setBeat=p=>{beats.forEach(b=>b.classList.toggle('on',b.dataset.p==p));panels.forEach(x=>x.classList.toggle('on',x.dataset.p==p));
-    if(p==3)$('mini2').querySelectorAll('i').forEach(i=>i.style.transform='none')};
-  const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setBeat(e.target.dataset.p)}),{rootMargin:'-45% 0px -45% 0px'});
-  beats.forEach(b=>bio.observe(b));
+  drawMini($('mini'));if($('mini2'))drawMini($('mini2'));
 
   // builds switcher
   const shots=Object.fromEntries(projects.map(p=>[p.img,`shots/${p.img}.jpg`]));
@@ -641,7 +621,7 @@ const success=["The owner runs the new system alone, without me in the room","On
 
 
   // phones: builds as a tap-to-open list
-  $('acc').innerHTML=projects.map((p,i)=>`<details class="tile"><summary><span class="th"><img src="${shots[p.img]}" alt="" loading="lazy" width="1800" height="960">${p.main?'<em class="mainb">Recent project</em>':''}</span><span class="tt">${esc(p.n)}</span><span class="tgo"><span>${String(i+1).padStart(2,'0')} / 08</span><i aria-hidden="true">+</i></span></summary>
+  $('acc').innerHTML=projects.map((p,i)=>`<details class="tile"><summary><span class="th"><img src="${shots[p.img]}" alt="${esc(p.n)} screen, sample data" loading="lazy" width="1800" height="960">${p.main?'<em class="mainb">Recent project</em>':''}</span><span class="tt">${esc(p.n)}</span><span class="tgo"><span>${String(i+1).padStart(2,'0')} / 08</span><i aria-hidden="true">+</i></span></summary>
     <div class="ab"><div class="kw">${p.feats.map(([f])=>`<span>${esc(f)}</span>`).join('')}</div>
     <details class="more"><summary>More details</summary><p>${esc(p.desc)}</p><ul class="feats">${p.feats.map(([f,x])=>`<li><b>${esc(f)}</b><span>${esc(x)}</span></li>`).join('')}</ul></details>
     <div class="for">${esc(p.for.replace(/^For a local business:\s*/,''))}</div></div></details>`).join('');
@@ -662,6 +642,13 @@ const success=["The owner runs the new system alone, without me in the room","On
   $('tl').insertAdjacentHTML('beforeend',steps.map(([d,t,p])=>`<div class="day rv"><div class="d">${d}</div><h3>${t}</h3><p>${p}</p></div>`).join(''));
 
 
+  // section rail (large screens): dots follow the page
+  const secs=[["top","Top"],["fit","Why OpenWorks"],["built","What I've built"],["plan","Monthly plan"],["workshop","Workshop"],["who","By business"],["principles","How I work"],["contact","Contact"]].filter(([id])=>$(id));
+  $('rail').innerHTML=secs.map(([id,l])=>`<li><a href="#${id}" data-id="${id}" aria-label="${l}"><span>${l}</span></a></li>`).join('');
+  const rail=document.querySelector('.rail');let cur='',ft=0;
+  const mark=id=>{if(id===cur)return;cur=id;document.querySelectorAll('#rail a').forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);a.classList.toggle('flash',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});clearTimeout(ft);ft=setTimeout(()=>document.querySelectorAll('#rail a.flash').forEach(a=>a.classList.remove('flash')),1100)};
+  const onS=()=>{rail.classList.toggle('show',scrollY>innerHeight*0.5);let best=secs[0][0];for(const [id] of secs){if($(id).getBoundingClientRect().top<=innerHeight*0.4)best=id}if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=secs[secs.length-1][0];mark(best)};
+  addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
   // header menu (phones, tablets)
   const mb=$('menubtn'),mn=$('menu');
   const closeM=()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu'};
@@ -693,7 +680,6 @@ const success=["The owner runs the new system alone, without me in the room","On
     const tEl=$('typed'),full=tEl.textContent,ans=$('ans');
     tEl.textContent='';ans.style.opacity=0;ans.style.transform='translateY(12px)';ans.style.transition='opacity .6s,transform .6s';
     $('mini').querySelectorAll('i').forEach(i=>i.style.transform='scaleY(0)');
-    $('mini2').querySelectorAll('i').forEach(i=>i.style.transform='scaleY(0)');
     let k=0;const caret=document.createElement('span');caret.className='caret';tEl.after(caret);
     const type=()=>{tEl.textContent=full.slice(0,++k);if(k<full.length)setTimeout(type,38);else setTimeout(()=>{caret.remove();ans.style.opacity=1;ans.style.transform='none';
       setTimeout(()=>$('mini').querySelectorAll('i').forEach(i=>i.style.transform='none'),250)},350)};
