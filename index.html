@@ -161,7 +161,7 @@ nav .links{display:flex;gap:22px}
 /* fit */
 .fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
 @media(max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
-.fit article{border-radius:24px;padding:clamp(22px,3vw,36px);background:var(--soft);transition:transform .35s var(--ease)}
+.fit article{border-radius:24px;padding:clamp(22px,3vw,36px);background:var(--card);transition:transform .35s var(--ease)}
 .fit article:hover{transform:translateY(-4px)}
 .fit .q{font-size:14px;color:var(--mute);margin-bottom:8px}
 .fit h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:14px}
@@ -244,8 +244,8 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
     <b>Jason Le AI Consulting <span class="navtag">· OpenWorks application</span></b>
     <span class="links">
       <a href="#story">The story</a>
-      <a href="#built">What I've built</a>
       <a href="#fit">Why OpenWorks</a>
+      <a href="#built">What I've built</a>
       <a href="#plan">Monthly plan</a>
     </span>
     <a class="cta" href="#contact">Contact</a>
@@ -278,7 +278,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
     <div class="nums">
       <div class="rv"><b data-n="10" data-s="+">10+</b><span>years in investment and asset management</span></div>
       <div class="rv"><b data-n="8">8</b><span>areas where I've built working AI systems</span></div>
-      <div class="rv"><b data-n="3" data-s="+">3+</b><span>years building with ChatGPT every day</span></div>
+      <div class="rv"><b data-n="3" data-s="+">3+</b><span>years building with AI tools every day, ChatGPT first</span></div>
       <div class="rv"><b data-n="4">4</b><span>days a month in person, plus a workshop</span></div>
     </div>
   </div>
@@ -288,18 +288,18 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   <div class="wrap">
     <div class="kick">The story</div>
     <h2 class="rv">One owner, one question, one system they keep.</h2>
-    <p class="lead rv">This is how a community day works. A sample café, sample numbers, the real process.</p>
+    <p class="lead rv">How I work with one owner, from first question to handover. A sample café, sample numbers, the real process.</p>
     <div class="story">
       <div class="beats" id="beats">
         <div class="beat on" data-p="0"><div class="n">1 · The question</div><h3>It starts with a bank export and a worry.</h3><p>The owner runs the café from memory and a bank statement. The big question, a second location, keeps getting pushed back because nobody can see the numbers clearly.</p></div>
-        <div class="beat" data-p="1"><div class="n">2 · Sort the money</div><h3>ChatGPT sorts every line into plain categories.</h3><p>Sales, food, labor, rent. The owner checks a few rows, and the AI learns from each one they confirm.</p></div>
+        <div class="beat" data-p="1"><div class="n">2 · Sort the money</div><h3>AI sorts every line into plain categories.</h3><p>Sales, food, labor, rent. The owner checks a few rows, and the AI learns from each one they confirm.</p></div>
         <div class="beat" data-p="2"><div class="n">3 · Find what earns</div><h3>See where money is made and where it leaks.</h3><p>Margin by menu item shows what to push, what to reprice and what quietly loses money.</p></div>
         <div class="beat" data-p="3"><div class="n">4 · Decide like an investor</div><h3>Test the big decision before committing.</h3><p>The second location becomes an investment case: what it costs, when cash turns positive, and what has to be true for it to work.</p></div>
         <div class="beat" data-p="4"><div class="n">5 · Hand it over</div><h3>The owner runs it alone before I leave.</h3><p>Every build ends with the owner doing it start to finish while I watch, with a one-page guide in the tools they already have.</p></div>
       </div>
       <div class="sticky grad" aria-hidden="true">
         <div class="panel on" data-p="0"><div class="sheet"><h4>Bank export</h4><div class="s">October · sample café</div><div id="rows0"></div></div></div>
-        <div class="panel" data-p="1"><div class="sheet"><h4>Sorted by ChatGPT</h4><div class="s">October · sample café</div><div id="rows1"></div></div></div>
+        <div class="panel" data-p="1"><div class="sheet"><h4>Sorted by AI</h4><div class="s">October · sample café</div><div id="rows1"></div></div></div>
         <div class="panel" data-p="2"><div class="sheet"><h4>Margin by menu item</h4><div class="s">Sample café, after food and packaging cost</div><div id="bars2"></div></div></div>
         <div class="panel" data-p="3"><div class="sheet"><h4>Second location: is it worth it?</h4><div class="s">Cumulative cash, 24 months, sample numbers</div><div class="mini-wrap"><div class="mini" id="mini2" style="height:170px"></div></div><div style="margin-top:14px"><span class="tag">Pays back in month 14</span></div></div></div>
         <div class="panel" data-p="4"><div class="sheet"><h4>Handover checklist</h4><div class="s">Before I leave</div><div id="checks"></div></div></div>
@@ -308,7 +308,16 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   </div>
 </section>
 
-<section class="band" id="built" style="background:var(--soft)">
+<section class="band" id="fit" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="kick">Why OpenWorks</div>
+    <h2 class="rv">Why I'm a fit for OpenWorks.</h2>
+    <p class="lead rv">OpenWorks looks for people who know AI, understand small businesses, and care about their community. Here is the evidence for each.</p>
+    <div class="fit" id="fitgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="built">
   <div class="wrap">
     <div class="kick">Proof</div>
     <h2 class="rv">What I've built with AI.</h2>
@@ -322,24 +331,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   </div>
 </section>
 
-<section class="band" id="fit">
-  <div class="wrap">
-    <div class="kick">Why OpenWorks</div>
-    <h2 class="rv">Why I'm a fit for OpenWorks.</h2>
-    <p class="lead rv">OpenWorks looks for people who know AI, understand small businesses, and care about their community. Here is the evidence for each.</p>
-    <div class="fit" id="fitgrid"></div>
-  </div>
-</section>
 
-<section class="band" id="who" style="padding-top:0">
-  <div class="wrap">
-    <div class="kick">For every kind of business</div>
-    <h2 class="rv">Pick a business. See what I'd build.</h2>
-    <p class="lead rv">Every business has a money side and an operations side. I lead with the money side, where my experience is deepest, and automate the repetitive work around it.</p>
-    <div class="chips" id="chips" role="group" aria-label="Business type"></div>
-    <div class="biz grad" id="biz" aria-live="polite"></div>
-  </div>
-</section>
 
 <section class="band" id="plan" style="background:var(--soft)">
   <div class="wrap">
@@ -358,7 +350,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
       <div>
         <div class="kick" style="color:#3c3c38">Monthly community workshop</div>
         <h2 style="font-size:clamp(30px,3.8vw,50px)">AI for your business numbers.</h2>
-        <p class="lead">Budget, forecast and expenses with ChatGPT. A hands-on session for owners who run their business from bank statements and memory. Everyone works on their own numbers, in plain English, and leaves thinking about their business the way an investor would.</p>
+        <p class="lead">Budget, forecast and expenses with ChatGPT and other AI tools. A hands-on session for owners who run their business from bank statements and memory. Everyone works on their own numbers, in plain English, and leaves thinking about their business the way an investor would.</p>
       </div>
       <ol>
         <li><b>Sort the money.</b> Turn a bank export into clear categories of income and expenses.</li>
@@ -370,7 +362,17 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
   </div>
 </section>
 
-<section class="band" id="principles" style="padding-top:0">
+<section class="band" id="who" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="kick">For every kind of business</div>
+    <h2 class="rv">Pick a business. See what I'd build.</h2>
+    <p class="lead rv">Every business has a money side and an operations side. I lead with the money side, where my experience is deepest, and automate the repetitive work around it.</p>
+    <div class="chips" id="chips" role="group" aria-label="Business type"></div>
+    <div class="biz grad" id="biz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="principles">
   <div class="wrap">
     <h2 class="rv">How I work with owners.</h2>
     <div class="rules">
@@ -380,9 +382,9 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
       <div class="rv"><h3>You can run it alone</h3><p>Every build ends with you doing it yourself while I watch.</p></div>
     </div>
     <div class="gpt">
-      <div class="big rv">Built on ChatGPT, so owners keep using it after I leave.</div>
+      <div class="big rv">ChatGPT first, so owners keep using it after I leave.</div>
       <div class="rv">
-        <p>I have used ChatGPT every day since it launched, and it is the foundation of what I set up for owners: their research, analysis, drafting and automations run in a tool they already know and can afford.</p>
+        <p>I build with a range of AI tools and have used ChatGPT every day since it launched. For owners, ChatGPT is the foundation: their research, analysis, drafting and automations run in a tool they already know and can afford, with other AI tools added only where they clearly help.</p>
         <p style="margin:0;font-size:15px">For owners, I start with the tools they already have and pick the simplest option that works.</p>
       </div>
     </div>
@@ -457,8 +459,8 @@ const consult=[
     ["Management presentations","Decks that turn the numbers into a clear story for partners, lenders or a team."]
   ];
 const fits=[
-    ["Knows AI","Technical capability",["Builds complete AI systems alone: agents, databases and front ends","Working systems across eight areas, from forecasting to research agents","Uses ChatGPT every day, for 3+ years"],"#built","See the builds"],
-    ["Understands small business","Business judgment",["10+ years in finance, investment and asset management","CFA and NYU MBA; strategy consulting and startups","Financial models, forecasts and management presentations for owners"],"#who","What I'd build, by business"],
+    ["Knows AI","Technical capability",["Builds complete AI systems alone: agents, databases and front ends","Working systems across eight areas, from forecasting to research agents","Uses AI tools every day, ChatGPT first, for 3+ years"],"#built","See the builds"],
+    ["Understands small business","Business judgment",["10+ years in finance, investment and asset management","CFA and NYU MBA; strategy consulting and business development","Financial models, forecasts and management presentations for owners"],"#who","What I'd build, by business"],
     ["Practical and collaborative","Teaches owners to run it",["One problem per visit, solved on the owner's real numbers","Owner runs it alone before I leave, with a one-page guide","Free or low-cost tools they already have"],"#how","The monthly plan"],
     ["Community minded","In person, in New York",["Committed to 4 full days a month plus a monthly workshop","Workshop ready: AI for your business numbers","Plain English, no jargon, no dependence on me"],"#workshop","The workshop"]
   ];
@@ -466,7 +468,7 @@ const success=["The owner runs the new system alone, without me in the room","On
   const steps=[
     ["Day 1","Listen and map","Sit with the owner, walk through how money and time actually move, and list what's painful."],
     ["Day 2","Pick one thing","Choose the fix with the biggest payoff, often clarity on the numbers or a repetitive task."],
-    ["Day 3","Build it together","Set it up in ChatGPT and the tools they already use, on their real numbers."],
+    ["Day 3","Build it together","Set it up in ChatGPT, plus any other AI tool that clearly helps, alongside what they already use, on their real numbers."],
     ["Day 4","Measure and hand over","Check it works, then the owner runs it start to finish while I watch, with a one-page guide."]
   ];
 
