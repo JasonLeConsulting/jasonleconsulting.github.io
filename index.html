@@ -651,6 +651,20 @@ section,header.hero,footer{max-width:100vw;overflow-x:clip}
 .rl{padding-left:clamp(18px,2.6vw,32px)!important;padding-right:clamp(14px,2vw,24px)!important}
 
 @media(max-width:860px){.mrow{padding-left:18px!important;padding-right:16px!important}.mscore{position:relative!important;top:auto!important;margin:0 0 8px auto}}
+
+/* hero chart: scroll-scrubbed month cursor */
+.stage-hero .chat{transform-origin:50% 0;will-change:transform}
+.stage-hero .bubble{transition:translate .25s linear,rotate .25s linear}
+.mini i{transition:transform .6s var(--ease),background .35s,box-shadow .35s,scale .25s;}
+.mini i.lit{background:linear-gradient(180deg,#ff8a5c,#ff5a36)}
+.mini i.pos.lit{background:linear-gradient(180deg,#3ccf8e,#6aa8ff)}
+.mini i.pb.lit{background:linear-gradient(180deg,#ffc93c,#ff5a36);box-shadow:0 0 16px rgba(255,90,54,.8)}
+.mini i.now{box-shadow:0 0 0 2px #fff,0 0 18px rgba(255,90,54,.9)}
+.mcur{position:absolute;top:-10px;bottom:-10px;width:2px;background:linear-gradient(#ff5a36,#6aa8ff);border-radius:2px;opacity:0;transition:left .2s linear,opacity .3s;box-shadow:0 0 10px rgba(255,90,54,.8);pointer-events:none}
+.tag{transition:background .4s,box-shadow .4s,transform .3s}
+.tag.won{background:linear-gradient(90deg,#3ccf8e,#6aa8ff);color:#0d0d0d;box-shadow:0 0 22px rgba(60,207,142,.6);transform:scale(1.05)}
+.hglow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(40% 40% at calc(20% + var(--hv,0)*60%) calc(30% + var(--hv,0)*40%),rgba(255,90,54,.28),transparent 70%),radial-gradient(35% 35% at calc(80% - var(--hv,0)*50%) 70%,rgba(106,168,255,.25),transparent 70%);z-index:0}
+.stage-hero>.chat{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -1022,6 +1036,36 @@ const success=["The owner runs the new system alone, without me in the room","On
   };
   addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(frame)},{passive:true});
   addEventListener('resize',frame);frame();setTimeout(frame,300);
+}
+</script>
+
+<script>
+{
+  const st=document.querySelector('.stage-hero');const chat=st&&st.querySelector('.chat');
+  if(st&&chat){
+    const q=st.querySelector('.bubble.q'),an=st.querySelector('.bubble.ans'),tag=st.querySelector('.tag');
+    const bars=[...st.querySelectorAll('#mini i')];const N=bars.length;const PB=13;
+    const cur=document.createElement('div');cur.className='mcur';st.querySelector('.mini-wrap').appendChild(cur);
+    const glow=document.createElement('div');glow.className='hglow';st.prepend(glow);
+    let r0=null,qq=0,lastM=-1;
+    const fr=()=>{qq=0;const r=st.getBoundingClientRect(),H=innerHeight;
+      const docTop=r.top+scrollY;const span=Math.max(420,docTop+r.height*0.9-H*0.1);
+      const v=Math.max(0,Math.min(1,scrollY/span));
+      const m=Math.min(N-1,Math.floor(v*(N-0.001)));
+      st.style.setProperty('--hv',v.toFixed(3));
+      chat.style.transform=`perspective(1000px) rotateX(${(v*14).toFixed(2)}deg) translateY(${(v*-30).toFixed(1)}px) scale(${(1-v*0.06).toFixed(3)})`;
+      q.style.translate=`${(v*-50).toFixed(1)}px ${(v*-14).toFixed(1)}px`;q.style.rotate=`${(v*-2.5).toFixed(2)}deg`;
+      an.style.translate=`${(v*26).toFixed(1)}px 0`;
+      if(m!==lastM){lastM=m;
+        bars.forEach((b,i)=>{b.classList.toggle('lit',v>0.01&&i<=m);b.classList.toggle('now',v>0.01&&i===m);b.style.scale=(v>0.01&&i===m)?'1 1.18':''});
+        cur.style.left=`calc(${((m+0.5)/N*100).toFixed(2)}% - 1px)`;cur.style.opacity=v>0.01?1:0;
+        if(v>0.01){tag.textContent=m<PB?`Month ${m+1} · still paying back`:(m===PB?'Pays back in month 14 ✓':`Month ${m+1} · in profit`);tag.classList.toggle('won',m>=PB)}
+        else{tag.textContent='Pays back in month 14';tag.classList.remove('won')}
+      }
+    };
+    addEventListener('scroll',()=>{if(!qq)qq=requestAnimationFrame(fr)},{passive:true});addEventListener('resize',()=>{r0=null;fr()});
+    setTimeout(fr,50);
+  }
 }
 </script>
 </body>
