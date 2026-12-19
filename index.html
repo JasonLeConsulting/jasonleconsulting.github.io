@@ -345,8 +345,6 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
     <h2 class="rv">My plan for each month.</h2>
     <p class="lead rv">Four full days in person with local owners, plus one community workshop. One problem, solved properly, then handed over.</p>
     <div class="tl" id="tl"><span class="fill"></span></div>
-    <p class="subh">How I'll know it worked</p>
-    <div class="wins" id="wins"></div>
   </div>
 </section>
 
@@ -533,7 +531,6 @@ const success=["The owner runs the new system alone, without me in the room","On
   pick(0);
 
   $('tl').insertAdjacentHTML('beforeend',steps.map(([d,t,p])=>`<div class="day rv"><div class="d">${d}</div><h3>${t}</h3><p>${p}</p></div>`).join(''));
-  $('wins').innerHTML=success.map(x=>`<div class="rv">${x}</div>`).join('');
 
   // progress bar fallback, reveal fallback, counters, typing
   if(!sv){addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true})}
