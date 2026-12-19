@@ -620,6 +620,26 @@ nav .navrow .owbar .sep{display:inline!important}@media(max-width:860px){nav .na
 .subh.mt{margin-top:46px}
 @media(max-width:700px){.edge .eh,.edge .er,.edge .ef{grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,.75fr))}.edge .lgc{display:none}.edge .smc{display:inline}.edge .eh>span,.edge .er>span{padding:11px 6px}.edge .et{font-size:13.5px;padding-left:14px!important}.edge i{width:24px;height:24px;font-size:12.5px}.edge .eh{font-size:11.5px}.edge .ef .me{font-size:10.5px;padding:8px 2px}}
 .edge .eh,.edge .er,.edge .ef{align-items:stretch}.edge .eh>span,.edge .er>span{display:grid;place-items:center}.edge .et{place-items:center start!important}.edge .ef .me{display:grid;place-items:center}
+
+/* storytelling scrub effects (scroll-tied colour, works on every device) */
+.nums b[data-n]{background:linear-gradient(90deg,#ff5a36,#ffc93c 45%,#6aa8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:calc(100% + 1px) 100%}
+.nums>div{position:relative}
+.nums>div::after{content:"";display:block;height:3px;margin-top:14px;border-radius:3px;background:linear-gradient(90deg,#ff5a36,#ffc93c,#3ccf8e,#6aa8ff);transform-origin:left;transform:scaleX(var(--np,0));max-width:120px}
+h2.sweep{position:relative;padding-bottom:18px}
+h2.sweep::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:min(100%,260px);border-radius:4px;background:linear-gradient(90deg,var(--c1),var(--c2));transform-origin:left;transform:scaleX(var(--hp,0));box-shadow:0 0 18px -2px var(--c1)}
+.edge .er{position:relative;isolation:isolate}
+.edge .er::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 34%,transparent),color-mix(in srgb,var(--rc) 10%,transparent) 70%,transparent);transform-origin:left;transform:scaleX(var(--sw,0))}
+.edge .er::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--rc);transform-origin:left;transform:scaleX(var(--sw,0));box-shadow:0 0 12px var(--rc)}
+.edge .er .et{color:color-mix(in srgb,#fff calc(55% + var(--sw,0)*45%),#777)}
+.edge .er i.ck{transition:background .4s,color .4s}
+.edge .er:not(:has(.me)) i.ck{}
+.edge .er span:not(.me) i.ck{background:color-mix(in srgb,var(--rc) calc(var(--sw,0)*70%),rgba(255,255,255,.1));color:#fff}
+.tile,.bt,.consult>div,.day,.mrow{--bp:0}
+.tile,.bt,.consult>div{box-shadow:inset 0 0 0 1px color-mix(in srgb,#ff5a36 calc(var(--bp)*60%),transparent),0 10px 40px -20px color-mix(in srgb,#ff5a36 calc(var(--bp)*80%),transparent)}
+.consult>div{background-image:linear-gradient(90deg,rgba(255,90,54,.12),rgba(106,168,255,.08));background-size:calc(var(--bp)*100%) 100%;background-repeat:no-repeat}
+.tl .fill{animation:none!important;transform:scaleY(var(--tp,0))!important;background:linear-gradient(#ff5a36,#ffc93c,#3ccf8e,#6aa8ff)!important;width:3px!important;box-shadow:0 0 14px rgba(255,90,54,.6)}
+.day{position:relative}
+.day::before{background:color-mix(in srgb,#ff5a36 calc(var(--bp)*100%),#2a2a2a);box-shadow:0 0 0 4px var(--bg),0 0 calc(var(--bp)*18px) #ff5a36}
 </style>
 </head>
 <body>
@@ -905,7 +925,7 @@ const success=["The owner runs the new system alone, without me in the room","On
 
   // ground rules: text fills as it scrolls into view
   const rls=[...document.querySelectorAll('.rl')];
-  if(rls.length){let rq=0;const upd=()=>{rq=0;const H=innerHeight;rls.forEach(r=>{const top=r.getBoundingClientRect().top;const p=Math.max(0,Math.min(1,(H*0.88-top)/(H*0.38)));r.style.setProperty('--p',(still?100:p*100).toFixed(1)+'%');r.classList.toggle('on',still||p>0.55)})};
+  if(rls.length){let rq=0;const upd=()=>{rq=0;const H=innerHeight;rls.forEach(r=>{const top=r.getBoundingClientRect().top;const p=Math.max(0,Math.min(1,(H*0.88-top)/(H*0.38)));r.style.setProperty('--p',(p*100).toFixed(1)+'%');r.classList.toggle('on',p>0.55)})};
     addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()}
 
   // continuous scroll effects (touch and desktop): word reveals, parallax, speed motion, section glow
@@ -956,7 +976,7 @@ const success=["The owner runs the new system alone, without me in the room","On
     const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){e.target.textContent='0'+(e.target.dataset.s||'');return}
       const el=e.target,to=+el.dataset.n,suf=el.dataset.s||'',t0=performance.now();
       const st=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
-    document.querySelectorAll('.nums b[data-n]').forEach(e=>cio.observe(e));
+    
     // hero: type the question, then show the answer and grow the bars
     const tEl=$('typed'),full=tEl.textContent,ans=$('ans');
     tEl.textContent='';ans.style.opacity=0;ans.style.transform='translateY(12px)';ans.style.transition='opacity .6s,transform .6s';
@@ -966,6 +986,31 @@ const success=["The owner runs the new system alone, without me in the room","On
       setTimeout(()=>$('mini').querySelectorAll('i').forEach(i=>i.style.transform='none'),250)},350)};
     setTimeout(type,500);
   }
+}
+</script>
+
+<script>
+{
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const HUES=['#ff5a36','#ff8a5c','#ffc93c','#3ccf8e','#6aa8ff','#b48cff','#ff7ac0'];
+  // section headings get a colour bar, kick labels get a progress dot
+  document.querySelectorAll('section h2, .contact h2').forEach((h,i)=>{if(h.closest('.edge'))return;h.classList.add('sweep');h.style.setProperty('--c1',HUES[i%HUES.length]);h.style.setProperty('--c2',HUES[(i+3)%HUES.length])});
+  const nums=[...document.querySelectorAll('.nums b[data-n]')];
+  const ers=[...document.querySelectorAll('.edge .er')];
+  ers.forEach((r,i)=>r.style.setProperty('--rc',HUES[(i+3)%HUES.length]));
+  const heads=[...document.querySelectorAll('h2.sweep')];
+  const tiles=[...document.querySelectorAll('.tile,.bt,.consult>div,.day,.mrow')];
+  const tl=document.querySelector('.tl');
+  let q=0;
+  const frame=()=>{q=0;const H=innerHeight;
+    nums.forEach(e=>{const r=e.getBoundingClientRect();const p=clamp((H*0.98-r.top)/(H*0.42));const to=+e.dataset.n;const v=Math.round(to*(1-(1-p)**3));const s=(p>=1?(e.dataset.s||''):'');const txt=v+s;if(e.textContent!==txt)e.textContent=txt;e.parentNode.style.setProperty('--np',p.toFixed(3))});
+    ers.forEach(e=>{const r=e.getBoundingClientRect();e.style.setProperty('--sw',clamp((H*0.92-r.top)/(H*0.32)).toFixed(3))});
+    heads.forEach(e=>{const r=e.getBoundingClientRect();e.style.setProperty('--hp',clamp((H*0.9-r.top)/(H*0.45)).toFixed(3))});
+    tiles.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)return;e.style.setProperty('--bp',clamp((H*0.95-r.top)/(H*0.5)).toFixed(3))});
+    if(tl){const r=tl.getBoundingClientRect();tl.style.setProperty('--tp',clamp((H*0.7-r.top)/Math.max(1,r.height)).toFixed(3))}
+  };
+  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(frame)},{passive:true});
+  addEventListener('resize',frame);frame();setTimeout(frame,300);
 }
 </script>
 </body>
