@@ -45,7 +45,14 @@ nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:8px 0;transi
 nav a:hover{color:var(--ink)}
 nav .cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 18px}
 nav .cta:hover{color:var(--bg);opacity:.85}
-@media(max-width:820px){nav .links{display:none}}
+nav .links{display:flex;gap:22px}
+@media(max-width:1180px){nav .links{display:none}}
+.navtag{font-weight:400;color:var(--mute)}
+@media(max-width:560px){.navtag{display:none}}
+.ow{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;max-width:100%;align-items:center;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;font-size:15px;margin-bottom:26px;transition:border-color .2s}
+@media(max-width:400px){.ow{white-space:normal;border-radius:18px}}
+.ow:hover{border-color:var(--ink)}
+.ow span{background:var(--hot);color:#fff;border-radius:999px;padding:5px 12px;font-weight:500;font-size:14px}
 
 /* hero */
 .hero{padding-top:clamp(40px,6vw,90px)}
@@ -234,7 +241,7 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
 <div id="prog" aria-hidden="true"></div>
 <nav aria-label="Main">
   <div class="wrap">
-    <b>Jason Le AI Consulting</b>
+    <b>Jason Le AI Consulting <span class="navtag">· OpenWorks application</span></b>
     <span class="links">
       <a href="#story">The story</a>
       <a href="#built">What I've built</a>
@@ -248,10 +255,10 @@ footer{background:#0d0d0d;color:#76767a;font-size:14px;padding:0 max(5vw,16px) 3
 <header class="band hero">
   <div class="wrap">
     <div class="hgrid"><div>
-    <div class="kick">Applying to be an OpenWorks partner in New York City</div>
+    <a class="ow" href="#fit"><span>For OpenWorks</span>Partner application · New York City →</a>
     <h1>An investor's eye. A builder's hands.</h1>
-    <p class="lead">I'm Jason Le. I've spent 10+ years in investment and asset management, across public and private equity, reading businesses the way an investor does. I also build working AI systems on ChatGPT myself. For small business owners, I put the two together on their own numbers, then teach them to run it without me.</p>
-    <p class="creds">CFA charterholder · NYU MBA · Public and private equity · Strategy consulting · Built several startups</p>
+    <p class="lead">I'm Jason Le. 10+ years in public and private equity taught me to read a business like an investor. I build working AI systems on ChatGPT, then teach owners to run them on their own numbers.</p>
+    <p class="creds">CFA charterholder · NYU MBA · Public and private equity · Strategy consulting · Business development</p>
     <div class="row"><a class="btn" href="#story">Follow one owner's story ↓</a><a class="btn ghost" href="#built">See what I've built</a></div>
     </div><div>
 
