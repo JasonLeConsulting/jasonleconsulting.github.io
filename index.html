@@ -521,20 +521,69 @@ html,body{background:var(--bg)!important;color:var(--ink)}
 .io .mrow .mp a{opacity:0;transition:opacity .6s .8s}
 .io .mrow.in .mp a{opacity:1}
 @media(max-width:860px){.mscore{top:76px;margin:12px auto -4px;font-size:13px}.mline{left:-20px;right:-20px}}
+
+/* header v2: OpenWorks bar + monogram brand */
+nav{padding:0!important}
+.navrow{display:flex;align-items:center;gap:clamp(10px,2vw,26px);padding:10px max(5vw,16px)}
+nav .drop{padding:0 max(5vw,16px) 12px}
+.owbar{display:block;text-decoration:none;color:#141414;font-size:13.5px;font-weight:500;background:linear-gradient(90deg,#ff5a36,#ff8a5c 30%,#ffb38a 50%,#ff8a5c 70%,#ff5a36);background-size:200% 100%;animation:owshine 8s linear infinite}
+.owbar .wrap{display:flex;align-items:center;gap:8px;padding:7px max(5vw,16px);white-space:nowrap;overflow:hidden}
+.owbar b{font-weight:700;letter-spacing:-.01em}
+.owbar .sep{opacity:.5}
+.owbar .cs{display:none}.owgo{margin-left:auto;transition:transform .3s var(--ease)}
+.owbar:hover .owgo{transform:translateX(4px)}
+.pulse{width:8px;height:8px;border-radius:50%;background:#141414;position:relative;flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #141414;animation:pls 1.8s ease-out infinite}
+@keyframes pls{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+@keyframes owshine{to{background-position:-200% 0}}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none!important;color:var(--ink)!important;padding:0!important}
+.mono{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:-.02em;color:var(--ink);background:var(--soft);position:relative;box-shadow:inset 0 0 0 1px var(--line)}
+.mono::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 3px var(--bg)}
+.bt2{display:flex;flex-direction:column;line-height:1.1}
+.bt2 b{font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin:0!important}
+.bt2 small{font-size:12.5px;color:var(--mute);margin-top:2px}
+.menu{gap:8px}
+.mi{display:inline-flex;flex-direction:column;gap:4px;width:16px}
+.mi i{display:block;height:1.6px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease)}
+.menu[aria-expanded=true] .mi i:first-child{transform:translateY(2.8px) rotate(45deg)}
+.menu[aria-expanded=true] .mi i:last-child{transform:translateY(-2.8px) rotate(-45deg)}
+.menu{color:var(--ink)}
+html{scroll-padding-top:100px!important}
+.mscore{top:112px!important}
+@media(max-width:560px){
+ .owbar{font-size:12.5px}.owbar .wrap{gap:6px;padding:6px 16px}.owbar .cl{display:none}.owbar .cs{display:inline}
+ .navrow{padding:9px 16px}
+ nav .cta{display:none!important}
+ .menu{padding:8px 14px!important}
+ .hero{padding-top:28px!important}
+ .mscore{top:104px!important}
+}
+@media(max-width:340px){.owt{display:none}}
+@media(prefers-reduced-motion:reduce){.owbar,.pulse::after{animation:none}}
+nav{padding:0 max(5vw,16px)!important}
+.owbar{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
+.owbar .wrap{padding:7px 0!important;justify-content:flex-start}
+.owbar b{margin:0!important;color:#141414!important;font-size:inherit!important;font-weight:700}
+.navrow{padding:10px 0!important}
+nav .drop{padding:0 0 12px!important}
+html{scroll-padding-top:122px!important}
+@media(max-width:560px){.owbar .wrap{padding:6px 0!important}html{scroll-padding-top:116px!important}}
+.owbar,.owbar span,.owbar a{color:#141414!important}
 </style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <nav aria-label="Main">
-  <div class="wrap">
-    <b>Jason Le AI Consulting <span class="navtag">· OpenWorks application</span></b>
+  <a class="owbar" href="#fit"><span class="wrap"><i class="pulse" aria-hidden="true"></i><b>OpenWorks</b><span class="owt">Partner application</span><span class="sep" aria-hidden="true">·</span><span class="cl">New York City</span><span class="cs">NYC</span><span class="owgo" aria-hidden="true">→</span></span></a>
+  <div class="wrap navrow">
+    <a class="brand" href="#top" aria-label="Jason Le AI Consulting, back to top"><span class="mono" aria-hidden="true">JL</span><span class="bt2"><b>Jason Le</b><small>AI Consulting</small></span></a>
     <span class="links">
       <a href="#fit">Why OpenWorks</a>
       <a href="#built">What I've built</a>
       <a href="#plan">Monthly plan</a>
     </span>
     <a class="cta" href="#contact">Contact</a>
-    <button class="menu" id="menubtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="menu" id="menubtn" aria-expanded="false" aria-controls="menu"><span class="mi" aria-hidden="true"><i></i><i></i></span><span class="ml">Menu</span></button>
   </div>
   <div class="drop" id="menu" hidden>
     <a href="#fit">Why OpenWorks</a><a href="#built">What I've built</a><a href="#plan">Monthly plan</a><a href="#who">By business</a><a href="#principles">How I work</a><a href="#contact">Contact</a>
@@ -544,7 +593,7 @@ html,body{background:var(--bg)!important;color:var(--ink)}
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="hgrid"><div>
-    <a class="ow" href="#fit"><span>For OpenWorks</span><em class="owl">Partner application · New York City →</em><em class="ows">Partner application · NYC →</em></a>
+    
     <h1>An investor's eye.<br> A builder's hands.</h1>
     <p class="lead">I'm Jason Le. 10+ years in public and private equity taught me to read a business like an investor. I build working AI systems with a range of AI tools, ChatGPT first among them, then teach owners to run them on their own numbers.</p>
     <p class="creds">CFA charterholder · NYU MBA · Public and private equity · Strategy consulting · Business development</p>
@@ -822,8 +871,8 @@ const success=["The owner runs the new system alone, without me in the room","On
    addEventListener('scroll',upd,{passive:true});upd()}
   // header menu (phones, tablets)
   const mb=$('menubtn'),mn=$('menu');
-  const closeM=()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu'};
-  mb.addEventListener('click',e=>{e.stopPropagation();const open=mn.hidden;mn.hidden=!open;mb.setAttribute('aria-expanded',String(open));mb.textContent=open?'Close':'Menu'});
+  const closeM=()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false');mb.querySelector('.ml').textContent='Menu'};
+  mb.addEventListener('click',e=>{e.stopPropagation();const open=mn.hidden;mn.hidden=!open;mb.setAttribute('aria-expanded',String(open));mb.querySelector('.ml').textContent=open?'Close':'Menu'});
   mn.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
   document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeM()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
