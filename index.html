@@ -6,6 +6,7 @@
 <title>Jason Le AI Consulting · OpenWorks partner application</title>
 <meta name="description" content="Jason Le, CFA, NYU MBA: 10+ years in public and private equity. Applying to be an OpenWorks partner in New York City, building AI systems for small businesses, ChatGPT first.">
 <meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jasonleconsulting.github.io/">
 <meta property="og:title" content="Jason Le AI Consulting · OpenWorks partner application">
@@ -18,12 +19,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#0d0d0d,#f2f2f2);--mute:light-dark(#5e5e62,#a3a3a8);
 --soft:light-dark(#f4f4f2,#161618);--line:light-dark(#e6e6e3,#29292c);--card:light-dark(#ffffff,#121214);
 --peach:#ffd3bd;--sky:#c6e0ff;--mint:#cdeedd;--butter:#ffe7a3;--rose:#ffc9d6;
 --hot:#ff5a36;--ease:cubic-bezier(.2,.7,.2,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -382,7 +383,7 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
 .chips,#biz{display:none!important}
 #bacc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border:0;margin-top:36px}
 #bacc .bt{background:var(--card);box-shadow:0 1px 0 var(--line),0 12px 30px -22px rgba(0,0,0,.25);transition:transform .3s var(--ease),box-shadow .3s}
-#bacc .bt:not([open]):hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 20px 40px -24px rgba(0,0,0,.35)}
+#bacc .bt{transition:translate .3s var(--ease),box-shadow .3s,opacity .7s var(--ease),transform .7s var(--ease)}#bacc .bt:not([open]):hover{translate:0 -3px;box-shadow:0 1px 0 var(--line),0 20px 40px -24px rgba(0,0,0,.35)}
 #bacc .bt>summary>i,#bacc .bb .kw span{background:var(--soft)}
 @media(max-width:860px){#bacc{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}}
 /* fit: OpenWorks criteria matched to proof */
@@ -405,6 +406,52 @@ footer a{color:#c9c9cc;text-decoration:none;min-height:44px;display:inline-flex;
 .io .mrow{opacity:.15;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 @media(max-width:860px){.mhead{display:none}.mrow{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 0}.mq{grid-template-columns:auto 1fr}.mq small{display:none}.mq h3{font-size:22px}.mq p{font-size:15px}.mp li{font-size:16px;align-items:center}.match{border-radius:22px;padding:0 20px}.mrow:first-of-type{border-top:0}.mq p{display:none}.mq{align-items:center}.mq h3{font-size:21px}.mic{width:42px;height:42px}.mp .lg{display:none}.mp .sm{display:inline}.mp ul{gap:10px}.mp a{margin-top:12px;font-size:14px}}
 h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}.lead.wide{max-width:none}
+
+/* forced dark */
+html,body{background:var(--bg)!important;color:var(--ink)}
+.mlead{display:none}
+@media(max-width:600px){.mlead{display:block;font-size:16.5px;line-height:1.5;color:var(--mute);margin-top:16px}.mchips{margin-top:14px!important}.mchips span{font-size:13.5px!important}}
+/* pointer glow */
+.bt,.rc,.mrow,.tile,.match{position:relative;isolation:isolate}
+.bt::after,.rc::after,.tile::after,.match::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--t,#ff5a36) 22%,transparent),transparent 65%);z-index:-1}
+.bt:hover::after,.rc:hover::after,.tile:hover::after,.match:hover::after,.bt[open]::after{opacity:1}
+.tiltable{transition:transform .25s var(--ease);transform-style:preserve-3d;will-change:transform}
+.btn,nav .cta{transition:transform .25s var(--ease),background .2s,color .2s}
+.ripple{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--t,#ff5a36) 35%,transparent);transform:scale(0);animation:rip .7s var(--ease) forwards;pointer-events:none;z-index:-1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.bt>summary,.tile>summary{position:relative;overflow:hidden}
+/* business tile open effect */
+.bt[open]{background:linear-gradient(135deg,color-mix(in srgb,var(--t) 16%,var(--card)),var(--card) 60%)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--t) 45%,transparent),0 30px 60px -30px color-mix(in srgb,var(--t) 50%,transparent)!important;animation:bopen .5s var(--ease)}
+@keyframes bopen{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}
+.bt[open] .bic{transform:scale(1.12) rotate(-8deg);box-shadow:0 10px 30px -8px var(--t)}
+.bt[open] .bb>*{animation:fup .55s var(--ease) both}
+.bt[open] .bb>*:nth-child(2){animation-delay:.07s}.bt[open] .bb>*:nth-child(3){animation-delay:.14s}.bt[open] .bb>*:nth-child(4){animation-delay:.21s}.bt[open] .bb>*:nth-child(5){animation-delay:.28s}.bt[open] .bb>*:nth-child(6){animation-delay:.35s}
+@keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bq{border-radius:16px;padding:14px 16px;margin:0 0 14px;background:color-mix(in srgb,var(--t) 20%,transparent);border:1px solid color-mix(in srgb,var(--t) 40%,transparent)}
+.bq small{display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--t);margin-bottom:4px}
+.bq b{font-size:18px;font-weight:600;line-height:1.35;display:block}
+.yes{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.yes span{display:flex;align-items:center;gap:8px}
+.yes i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--hot);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.bcta{display:inline-block;margin-top:16px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;padding:11px 18px;border-radius:999px;transition:transform .25s var(--ease)}
+.bcta:hover{transform:translateX(4px)}
+/* rule cards */
+.rcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.rcards .rc{border:0!important;padding:26px 24px 28px!important;border-radius:24px;background:var(--soft);overflow:hidden;transition:transform .4s var(--ease)}
+.rcards .rc{transition:translate .4s var(--ease),opacity .8s var(--ease)}.rcards .rc:hover{translate:0 -6px}
+.rcards .rc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--t);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.rcards .rc:hover::before,.rcards .rc.in::before{transform:scaleX(1)}
+.rci{width:52px;height:52px;border-radius:16px;background:var(--t);color:#151515;display:grid;place-items:center;margin-bottom:22px;transition:transform .5s var(--ease)}
+.rci svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rc:hover .rci{transform:rotate(-8deg) scale(1.08)}
+.rc small{position:absolute;top:24px;right:24px;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.rc h3{font-size:clamp(19px,1.6vw,22px);letter-spacing:-.01em}
+.rcards .rc p{display:block!important;color:var(--mute);font-size:15px;margin-top:8px}
+@media(max-width:1000px){.rcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rcards{gap:10px}.rcards .rc{padding:18px 16px 20px!important;border-radius:20px}.rci{width:44px;height:44px;margin-bottom:14px}.rc h3{font-size:17px}.rcards .rc p{font-size:13.5px}.rc small{top:16px;right:16px}.yes{font-size:13px}.bq b{font-size:16.5px}}
+/* hero aurora drift */
+@media(prefers-reduced-motion:no-preference){.hero .grad,.show.grad,.ws.grad{background-size:180% 180%;animation:drift 18s ease-in-out infinite alternate}}
+@keyframes drift{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 </style>
 </head>
 <body>
@@ -432,7 +479,8 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}.lead.wide{max-width:none}
     <h1>An investor's eye.<br> A builder's hands.</h1>
     <p class="lead">I'm Jason Le. 10+ years in public and private equity taught me to read a business like an investor. I build working AI systems with a range of AI tools, ChatGPT first among them, then teach owners to run them on their own numbers.</p>
     <p class="creds">CFA charterholder · NYU MBA · Public and private equity · Strategy consulting · Business development</p>
-    <div class="kw mchips"><span>10+ yrs public and private equity</span><span>CFA · NYU MBA</span><span>I build the AI systems myself</span><span>I teach owners to run them</span></div>
+    <p class="mlead">I'm Jason Le. 10+ years in public and private equity taught me to read a business like an investor. I build AI systems, ChatGPT first, and teach owners to run them.</p>
+    <div class="kw mchips"><span>CFA · NYU MBA</span><span>Strategy consulting</span></div>
     <div class="row"><a class="btn" href="#fit">Why I'm a fit ↓</a><a class="btn ghost" href="#built">See what I've built</a></div>
     </div><div>
 
@@ -507,15 +555,16 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}.lead.wide{max-width:none}
 
 <section class="band" id="principles">
   <div class="wrap">
-    <h2 class="rv">How I work with owners.</h2>
-    <div class="rules">
-      <div class="rv"><h3>You stay in control</h3><p>Nothing goes out to a customer or a bank without your approval.</p></div>
-      <div class="rv"><h3>Your data stays yours</h3><p>Built in your accounts, on your numbers, never locked inside mine.</p></div>
-      <div class="rv"><h3>Simple beats clever</h3><p>Free or low-cost tools you already pay for come first.</p></div>
-      <div class="rv"><h3>You can run it alone</h3><p>Every build ends with you doing it yourself while I watch.</p></div>
+    <div class="kick">Ground rules</div>
+    <h2 class="rv">How I work with local businesses.</h2>
+    <div class="rules rcards">
+      <div class="rc rv" style="--t:#ffd3bd"><span class="rci"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><small>01</small><h3>You stay in control</h3><p>Nothing goes out to a customer or a bank without your approval.</p></div>
+      <div class="rc rv" style="--t:#c6e0ff"><span class="rci"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>02</small><h3>Your data stays yours</h3><p>Built in your accounts, on your numbers, never locked inside mine.</p></div>
+      <div class="rc rv" style="--t:#cdeedd"><span class="rci"><svg viewBox="0 0 24 24"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/></svg></span><small>03</small><h3>Simple beats clever</h3><p>Free or low-cost tools you already pay for come first.</p></div>
+      <div class="rc rv" style="--t:#ffe7a3"><span class="rci"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><small>04</small><h3>You can run it alone</h3><p>Every build ends with you doing it yourself while I watch.</p></div>
     </div>
     <div class="gpt">
-      <div class="big rv">ChatGPT first, so owners keep using it after I leave.</div>
+      <div class="big rv">ChatGPT first, so businesses keep using it after I leave.</div>
       <div class="rv">
         <p>ChatGPT handles a lot of finance work directly. When an owner needs more, I build a simple system around it.</p>
         <div class="kw"><span>One record of their numbers</span><span>Clear visuals</span><span>Fits how they run</span><span>Tools they already have</span></div>
@@ -665,6 +714,17 @@ const success=["The owner runs the new system alone, without me in the room","On
   const mark=id=>{if(id===cur)return;cur=id;document.querySelectorAll('#rail a').forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);a.classList.toggle('flash',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});clearTimeout(ft);ft=setTimeout(()=>document.querySelectorAll('#rail a.flash').forEach(a=>a.classList.remove('flash')),1100)};
   const onS=()=>{rail.classList.toggle('show',scrollY>innerHeight*0.5);let best=secs[0][0];for(const [id] of secs){if($(id).getBoundingClientRect().top<=innerHeight*0.4)best=id}if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=secs[secs.length-1][0];mark(best)};
   addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
+
+  // interaction: pointer glow on cards, tilt on frames, ripple on tiles, magnetic buttons
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(!still){
+    document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.bt,.rc,.mrow,.tile,.match,.show');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+    if(fine){
+      document.querySelectorAll('.hero .chat, .show .frame, .tilt').forEach(el=>{el.classList.add('tiltable');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+      document.querySelectorAll('.btn,nav .cta').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.25}px)`});el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+    }
+    document.addEventListener('click',e=>{const s=e.target.closest('.bt>summary,.tile>summary');if(!s)return;const r=s.getBoundingClientRect();const k=document.createElement('span');k.className='ripple';const z=Math.max(r.width,r.height)*2.2;k.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;s.appendChild(k);setTimeout(()=>k.remove(),700)});
+  }
   // header menu (phones, tablets)
   const mb=$('menubtn'),mn=$('menu');
   const closeM=()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false');mb.textContent='Menu'};
@@ -673,8 +733,8 @@ const success=["The owner runs the new system alone, without me in the room","On
   document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeM()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
   // phones: business types as a tap-to-open list
-  const BI=["<path d=\"M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-6 10 6\"/>", "<path d=\"M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-2 2-2 6 0 8v10\"/>", "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.6 7.6 20 18M8.6 16.4 20 6\"/>", "<path d=\"M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z\"/><path d=\"M12 10v4M10 12h4\"/>", "<path d=\"M5 8h14l-1 13H6L5 8z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z\"/>", "<path d=\"M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2\"/><circle cx=\"10\" cy=\"7\" r=\"4\"/><path d=\"M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/>", "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>"];const BS=["Financial firms", "Restaurants and cafes", "Salons and spas", "Clinics and practices", "Retail shops", "Contractors and trades", "Nonprofits", "Professional services"];const BT=["#ffd3bd", "#ffe7a3", "#f6d0e4", "#cdeedd", "#c6e0ff", "#ffd3bd", "#cdeedd", "#c6e0ff"];
-  $('bacc').innerHTML=models.map(([n,m,o],i)=>`<details class="bt"><summary><span class="bic" style="background:${BT[i]}"><svg viewBox="0 0 24 24" aria-hidden="true">${BI[i]}</svg></span><span class="bn">${esc(BS[i])}</span><span class="bcount">${m.length+o.length} ideas</span><i aria-hidden="true">+</i></summary><div class="bb">${n.split(':')[0]!==BS[i]?`<p class="bfull">${esc(n)}</p>`:''}<div class="kw"><b class="kh">Money</b>${m.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="kw"><b class="kh">Operations</b>${o.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></details>`).join('');
+  const BI=["<path d=\"M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-6 10 6\"/>", "<path d=\"M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-2 2-2 6 0 8v10\"/>", "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.6 7.6 20 18M8.6 16.4 20 6\"/>", "<path d=\"M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z\"/><path d=\"M12 10v4M10 12h4\"/>", "<path d=\"M5 8h14l-1 13H6L5 8z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z\"/>", "<path d=\"M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2\"/><circle cx=\"10\" cy=\"7\" r=\"4\"/><path d=\"M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/>", "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>"];const BQ=["A weekly market brief for clients, drafted by AI and checked by you", "A food and labor cost tracker that flags a bad week early", "Booking reminders to reduce no-shows, plus revenue by service", "Appointment reminders and a monthly cash view in one place", "Margin by product, so you know what to reorder and what to drop", "Quotes priced from your real job costs, not guesses", "Grant budgets and a funder report in one place", "Client profitability, so you see which clients really pay"];const BS=["Financial firms", "Restaurants and cafes", "Salons and spas", "Clinics and practices", "Retail shops", "Contractors and trades", "Nonprofits", "Professional services"];const BT=["#ffd3bd", "#ffe7a3", "#f6d0e4", "#cdeedd", "#c6e0ff", "#ffd3bd", "#cdeedd", "#c6e0ff"];
+  $('bacc').innerHTML=models.map(([n,m,o],i)=>`<details class="bt" style="--t:${BT[i]}"><summary><span class="bic" style="background:${BT[i]}"><svg viewBox="0 0 24 24" aria-hidden="true">${BI[i]}</svg></span><span class="bn">${esc(BS[i])}</span><span class="bcount">${m.length+o.length} ideas</span><i aria-hidden="true">+</i></summary><div class="bb"><div class="bq"><small>Start here</small><b>${esc(BQ[i])}</b></div>${n.split(':')[0]!==BS[i]?`<p class="bfull">${esc(n)}</p>`:''}<div class="kw"><b class="kh">Money</b>${m.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="kw"><b class="kh">Operations</b>${o.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="yes"><span><i>✓</i>Free through OpenWorks</span><span><i>✓</i>Your accounts, your numbers</span><span><i>✓</i>You run it alone by visit 4</span></div><a class="bcta" href="#contact">Ask for a first visit →</a></div></details>`).join('');
   $('bacc').addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('bt')||!d.open)return;document.querySelectorAll('#bacc .bt[open]').forEach(x=>{if(x!==d)x.open=false});setTimeout(()=>{const r=d.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},60)},true);
   if(!sv&&!still&&'IntersectionObserver' in window){
     document.documentElement.classList.add('io');
