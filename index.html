@@ -653,8 +653,6 @@ section,header.hero,footer{max-width:100vw;overflow-x:clip}
 @media(max-width:860px){.mrow{padding-left:18px!important;padding-right:16px!important}.mscore{position:relative!important;top:auto!important;margin:0 0 8px auto}}
 
 /* hero chart: scroll-scrubbed month cursor */
-.stage-hero .chat{transform-origin:50% 0;will-change:transform}
-.stage-hero .bubble{transition:translate .25s linear,rotate .25s linear}
 .mini i{transition:transform .6s var(--ease),background .35s,box-shadow .35s,scale .25s;}
 .mini i.lit{background:linear-gradient(180deg,#ff8a5c,#ff5a36)}
 .mini i.pos.lit{background:linear-gradient(180deg,#3ccf8e,#6aa8ff)}
@@ -942,7 +940,7 @@ const success=["The owner runs the new system alone, without me in the room","On
   if(!still){
     document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.bt,.rc,.mrow,.tile,.match,.show');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
     if(fine){
-      document.querySelectorAll('.hero .chat, .show .frame, .tilt').forEach(el=>{el.classList.add('tiltable');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+      document.querySelectorAll('.show .frame, .tilt').forEach(el=>{el.classList.add('tiltable');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});el.addEventListener('pointerleave',()=>{el.style.transform=''})});
       document.querySelectorAll('.btn,nav .cta').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.25}px)`});el.addEventListener('pointerleave',()=>{el.style.transform=''})});
     }
     document.addEventListener('click',e=>{const s=e.target.closest('.bt>summary,.tile>summary');if(!s)return;const r=s.getBoundingClientRect();const k=document.createElement('span');k.className='ripple';const z=Math.max(r.width,r.height)*2.2;k.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;s.appendChild(k);setTimeout(()=>k.remove(),700)});
@@ -1053,9 +1051,9 @@ const success=["The owner runs the new system alone, without me in the room","On
       const v=Math.max(0,Math.min(1,scrollY/span));
       const m=Math.min(N-1,Math.floor(v*(N-0.001)));
       st.style.setProperty('--hv',v.toFixed(3));
-      chat.style.transform=`perspective(1000px) rotateX(${(v*14).toFixed(2)}deg) translateY(${(v*-30).toFixed(1)}px) scale(${(1-v*0.06).toFixed(3)})`;
-      q.style.translate=`${(v*-50).toFixed(1)}px ${(v*-14).toFixed(1)}px`;q.style.rotate=`${(v*-2.5).toFixed(2)}deg`;
-      an.style.translate=`${(v*26).toFixed(1)}px 0`;
+      
+      
+      
       if(m!==lastM){lastM=m;
         bars.forEach((b,i)=>{b.classList.toggle('lit',v>0.01&&i<=m);b.classList.toggle('now',v>0.01&&i===m);b.style.scale=(v>0.01&&i===m)?'1 1.18':''});
         cur.style.left=`calc(${((m+0.5)/N*100).toFixed(2)}% - 1px)`;cur.style.opacity=v>0.01?1:0;
